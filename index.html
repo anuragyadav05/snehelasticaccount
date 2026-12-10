@@ -192,7 +192,7 @@ nav a:hover{background:rgba(255,255,255,.09);color:#fff;transform:translateX(3px
 nav a i{width:20px;text-align:center}
 nav a[aria-current="page"]{background:#fff;color:var(--brand);box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
 nav a[aria-current="page"] i{color:var(--brand)}
-.side-user{margin-top:auto;display:flex;align-items:center;gap:.7rem;padding:.7rem;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
+.side-user{display:flex;align-items:center;gap:.7rem;padding:.7rem;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
 .side-user .who{flex:1;min-width:0;font-size:.82rem}
 .side-user .who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .side-user .who span{opacity:.7;font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
@@ -212,7 +212,45 @@ nav a[aria-current="page"] i{color:var(--brand)}
 .tools{display:flex;gap:.5rem;align-items:center}
 .chip{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:42px;padding:0 .9rem;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:.8rem;font-weight:600;color:var(--text);transition:border-color .2s,transform .2s}
 .chip:hover{border-color:var(--brand);transform:translateY(-1px)}
-.tb-logout{display:none}
+.tb-logout,.tb-acct{display:none}
+.tb-acct{padding:0 .5rem}
+.tb-acct .avatar{width:28px;height:28px;font-size:.68rem}
+.social-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.social-row .btn{padding:.7rem .6rem}
+.btn-apple{background:#000;color:#fff;border-color:#000}
+.btn-apple:hover{background:#2a2a2a;border-color:#2a2a2a}
+.side-acct{margin-top:auto;display:flex;flex-direction:column;gap:.7rem}
+.acct-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:0 .2rem}
+.acct-chip,.acct-add{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 .72rem Montserrat,sans-serif;border:2px solid transparent;transition:transform .2s,border-color .2s,background .2s}
+.acct-chip{background:linear-gradient(135deg,#a78bfa,#6d5ae6);color:#fff}
+.acct-chip:hover,.acct-add:hover{transform:translateY(-2px)}
+.acct-chip.on{border-color:#fff}
+.acct-add{background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.5);color:#fff;font-size:1.3rem;font-weight:400;line-height:1}
+.acct-add:hover{background:rgba(255,255,255,.2)}
+.side-user .who{background:none;border:0;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.acct-list{list-style:none;display:grid;gap:.5rem;text-align:left;margin:1rem 0}
+.acct-list li{display:flex;align-items:center;gap:.7rem;padding:.65rem;border:1px solid var(--line);border-radius:14px}
+.acct-list .who{flex:1;min-width:0;font-size:.84rem}
+.acct-list .who b,.acct-list .who span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-list .who span{color:var(--muted);font-size:.74rem}
+.acct-list .btn{min-height:38px;padding:.4rem .9rem}
+.acct-list .link{min-width:44px}
+#addBanner{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+kbd{font:600 .74rem ui-monospace,monospace;border:1px solid var(--line);border-radius:6px;padding:.1rem .45rem;background:var(--soft)}
+.faq details{border-top:1px solid var(--line);padding:.2rem 0}
+.faq details:first-of-type{border-top:0}
+.faq summary{cursor:pointer;font-weight:700;font-size:.9rem;padding:.7rem 0;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--brand);font-size:1.2rem;line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq p{font-size:.88rem;line-height:1.65;color:var(--muted);padding:0 0 .8rem}
+a.linkbox{display:block;transition:transform .25s,border-color .2s}
+a.linkbox:hover{transform:translateY(-3px);border-color:var(--brand)}
+.compact .panel{padding-top:.8rem}
+.compact .box{padding:.9rem}
+.compact .tab>*+*{margin-top:.65rem}
+.compact .field>span{margin-bottom:.2rem}
+.compact .input{min-height:44px}
 .panel{width:100%;max-width:1080px;margin:0 auto;padding:1.4rem clamp(1rem,3vw,2rem) 4rem}
 .tab{animation:in .4s ease}
 .tab>*+*{margin-top:1rem}
@@ -303,6 +341,7 @@ a.app:hover{transform:translateY(-4px);border-color:var(--brand);box-shadow:0 18
 .toast.error{border-color:#ff6b60}.toast.success{border-color:#34d399}
 .calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
 .calm .blob{display:none}
+.calm .acct-chip,.calm .acct-add{transition:none}
 .calm .rg{transition:none}
 
 @media(max-width:900px){
@@ -319,15 +358,16 @@ a.app:hover{transform:translateY(-4px);border-color:var(--brand);box-shadow:0 18
 @media(max-width:900px){
   #appView{display:block}
   .side{display:contents}
-  .side-brand,.side-user,.side .blob,.search,.tb-chip-wide{display:none}
+  .side-brand,.side-acct,.side .blob,.search,.tb-chip-wide{display:none}
+  .tb-acct{display:inline-flex}
   .tb-brand{display:flex}
   .topbar{padding:.55rem .8rem}
   .tools{gap:.4rem}
   .chip{min-width:40px;min-height:40px;padding:0 .7rem;border-radius:12px}
   .tb-logout{display:inline-flex}
   .panel{padding:1rem .8rem calc(92px + env(safe-area-inset-bottom))}
-  nav{position:fixed;z-index:20;left:.5rem;right:.5rem;bottom:calc(.5rem + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:5px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 36px -10px rgba(21,24,63,.4)}
-  nav a{flex-direction:column;justify-content:center;gap:.2rem;padding:.45rem 0;border-radius:15px;font-size:.6rem;min-height:48px;color:var(--muted)}
+  nav{position:fixed;z-index:20;left:.5rem;right:.5rem;bottom:calc(.5rem + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;padding:5px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 36px -10px rgba(21,24,63,.4)}
+  nav a{flex-direction:column;justify-content:center;gap:.2rem;padding:.45rem 0;border-radius:15px;font-size:.54rem;min-height:48px;color:var(--muted)}
   nav a:hover{transform:none;background:none;color:var(--brand)}
   nav a[aria-current="page"]{background:var(--brand);color:#fff;box-shadow:none}
   nav a[aria-current="page"] i{color:#fff}
@@ -372,10 +412,11 @@ a.app:hover{transform:translateY(-4px);border-color:var(--brand);box-shadow:0 18
     <div class="form-wrap">
 
       <section id="paneLogin" class="pane">
+        <div class="alert ok" id="addBanner" hidden><span>Adding another account. Sign in with the account you want to add.</span><button type="button" class="link" data-action="cancelAdd">Back to my account</button></div>
         <h1>Welcome back</h1>
         <p class="muted lead">Sign in to your Sneh Elastic account</p>
         <div class="alert" data-alert hidden role="alert"></div>
-        <button type="button" class="btn btn-ghost block" data-action="google"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.95H1.14v3.15C3.15 21.32 7.21 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.25c-.25-.72-.38-1.5-.38-2.25s.13-1.53.38-2.25V6.6H1.14C.41 8.08 0 9.75 0 12s.41 3.92 1.14 5.4l4.14-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.21 0 3.15 2.68 1.14 6.6l4.14 3.15c.95-2.84 3.6-4.95 6.72-4.95z"/></svg>Sign in with Google</button>
+        <div class="social-row"><button type="button" class="btn btn-ghost" data-action="google" aria-label="Sign in with Google"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.95H1.14v3.15C3.15 21.32 7.21 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.25c-.25-.72-.38-1.5-.38-2.25s.13-1.53.38-2.25V6.6H1.14C.41 8.08 0 9.75 0 12s.41 3.92 1.14 5.4l4.14-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.21 0 3.15 2.68 1.14 6.6l4.14 3.15c.95-2.84 3.6-4.95 6.72-4.95z"/></svg>Google</button><button type="button" class="btn btn-apple" data-action="apple" aria-label="Sign in with Apple"><i class="fa-brands fa-apple"></i>Apple</button></div>
         <p class="consent" data-consent="By continuing, you agree to our {terms} and {privacy}."></p>
         <div class="divider">or use your work email</div>
         <form id="loginForm" class="stack" novalidate>
@@ -401,7 +442,7 @@ a.app:hover{transform:translateY(-4px);border-color:var(--brand);box-shadow:0 18
         <div class="alert" data-alert hidden role="alert"></div>
         <form id="signupForm" class="stack" novalidate>
           <div data-step-panel="1" class="stack">
-            <button type="button" class="btn btn-ghost block" data-action="google"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.95H1.14v3.15C3.15 21.32 7.21 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.25c-.25-.72-.38-1.5-.38-2.25s.13-1.53.38-2.25V6.6H1.14C.41 8.08 0 9.75 0 12s.41 3.92 1.14 5.4l4.14-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.21 0 3.15 2.68 1.14 6.6l4.14 3.15c.95-2.84 3.6-4.95 6.72-4.95z"/></svg>Sign up with Google</button>
+            <div class="social-row"><button type="button" class="btn btn-ghost" data-action="google" aria-label="Sign up with Google"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.95H1.14v3.15C3.15 21.32 7.21 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.25c-.25-.72-.38-1.5-.38-2.25s.13-1.53.38-2.25V6.6H1.14C.41 8.08 0 9.75 0 12s.41 3.92 1.14 5.4l4.14-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.21 0 3.15 2.68 1.14 6.6l4.14 3.15c.95-2.84 3.6-4.95 6.72-4.95z"/></svg>Google</button><button type="button" class="btn btn-apple" data-action="apple" aria-label="Sign up with Apple"><i class="fa-brands fa-apple"></i>Apple</button></div>
             <p class="consent" data-consent="By continuing, you agree to our {terms} and {privacy}."></p>
             <div class="divider">or use your work email</div>
             <label class="field"><span>Work email</span><input class="input" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false"></label>
@@ -511,7 +552,7 @@ a.app:hover{transform:translateY(-4px);border-color:var(--brand);box-shadow:0 18
     </ul>
     <p>We may also disclose data when the law requires it.</p>
     <h2>5. Cookies and local storage</h2>
-    <p>The Portal uses browser storage only for functions you need: keeping you signed in (or not, if you choose), your language and animation choices, a temporary flag that your screen is unlocked, and your email while an email sign-in link is pending. We do not use advertising cookies.</p>
+    <p>The Portal uses browser storage only for functions you need: keeping you signed in (or not, if you choose), your language and animation choices, a temporary flag that your screen is unlocked, your email while an email sign-in link is pending, and the name and email of the accounts you have signed in to on this device so that you can switch between them (you can remove them at any time from the account switcher). We do not use advertising cookies.</p>
     <h2>6. How long we keep data</h2>
     <p>We keep your data while your account is active. If you delete your account, your profile data is removed from the Portal. We may keep records we are required to keep, such as invoices and tax records.</p>
     <h2>7. Security</h2>
@@ -537,11 +578,15 @@ a.app:hover{transform:translateY(-4px);border-color:var(--brand);box-shadow:0 18
       <a data-go="dashboard/invoices"><i class="fa-solid fa-receipt"></i><span class="wide">Invoice Lookup</span><span class="narrow">Invoices</span></a>
       <a data-go="dashboard/settings"><i class="fa-solid fa-gear"></i><span class="wide">Account Settings</span><span class="narrow">Settings</span></a>
       <a data-go="dashboard/apps"><i class="fa-solid fa-grip"></i><span class="wide">Apps</span><span class="narrow">Apps</span></a>
+      <a data-go="dashboard/help"><i class="fa-solid fa-life-ring"></i><span class="wide">Help &amp; Support</span><span class="narrow">Help</span></a>
     </nav>
-    <div class="side-user">
-      <span class="avatar initials">--</span>
-      <span class="who"><b data-bind="fullName">---</b><span data-bind="email"></span></span>
-      <button data-action="logout" aria-label="Logout" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+    <div class="side-acct">
+      <div class="acct-row" id="acctRow" aria-label="Accounts"></div>
+      <div class="side-user">
+        <span class="avatar initials">--</span>
+        <button type="button" class="who" data-action="accounts" aria-label="Switch account"><b data-bind="fullName">---</b><span data-bind="email"></span></button>
+        <button data-action="logout" aria-label="Logout" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+      </div>
     </div>
   </aside>
 
@@ -552,6 +597,7 @@ a.app:hover{transform:translateY(-4px);border-color:var(--brand);box-shadow:0 18
       <div class="tools">
         <button class="chip" data-action="cmd" aria-label="Quick actions" style="display:none" id="cmdChip"><i class="fa-solid fa-bolt"></i></button>
         <button class="chip" data-action="qr" aria-label="Account ID QR code"><i class="fa-solid fa-qrcode"></i><span class="tb-chip-wide" id="shortUid">Account ID</span></button>
+        <button class="chip tb-acct" data-action="accounts" id="acctBtn" aria-label="Accounts"><span class="avatar initials">--</span></button>
         <button class="chip tb-logout" data-action="logout" aria-label="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
       </div>
     </header>
@@ -717,6 +763,22 @@ a.app:hover{transform:translateY(-4px);border-color:var(--brand);box-shadow:0 18
           <label class="switch"><span><b>Reduce animations</b><small>Useful on slower phones. Saved on this device.</small></span><input type="checkbox" id="calm"></label>
           <div class="actions"><button class="btn btn-ghost" data-action="exportData"><i class="fa-solid fa-download"></i>Download my data</button></div>
         </div>
+        <div class="box"><h3><i class="fa-solid fa-users"></i>Accounts on this device</h3>
+          <p class="muted">Sign in to more than one account and switch between them.</p>
+          <div class="actions"><button class="btn btn-ghost" data-action="accounts"><i class="fa-solid fa-user-group"></i>Manage accounts</button><button class="btn btn-ghost" data-action="addAccount"><i class="fa-solid fa-plus"></i>Add another account</button></div>
+        </div>
+        <div class="box"><h3><i class="fa-solid fa-universal-access"></i>Appearance and accessibility</h3>
+          <label class="field"><span>Text size</span><select class="input" id="textSize"><option value="100">Normal</option><option value="112">Large</option><option value="125">Extra large</option></select></label>
+          <label class="switch"><span><b>Compact layout</b><small>Tighter spacing to fit more on screen. Saved on this device.</small></span><input type="checkbox" id="compact"></label>
+        </div>
+        <div class="box"><h3><i class="fa-solid fa-eye-slash"></i>Privacy on screen</h3>
+          <label class="switch"><span><b>Hide my email and phone</b><small>Partly hides them on the overview. Saved on this device.</small></span><input type="checkbox" id="maskData"></label>
+        </div>
+        <div class="box"><h3><i class="fa-solid fa-sliders"></i>Behaviour</h3>
+          <label class="field"><span>Open this page after signing in</span><select class="input" data-pref="defaultPage" data-default="dashboard"><option value="dashboard">Overview</option><option value="dashboard/profile">Edit Profile</option><option value="dashboard/business">Business Details</option><option value="dashboard/invoices">Invoice Lookup</option></select></label>
+          <label class="field" style="margin-top:.7rem"><span>Sign out automatically after inactivity</span><select class="input" data-pref="autoLogout" data-default="0"><option value="0">Never</option><option value="60">1 hour</option><option value="240">4 hours</option><option value="720">12 hours</option></select></label>
+          <label class="switch"><span><b>Ask before logging out</b></span><input type="checkbox" data-pref="confirmLogout"></label>
+        </div>
         <div class="box"><h3>Region</h3>
           <select class="input" id="region" aria-label="Region"><option value="IN">India</option><option value="GLOBAL">Global (International B2B)</option></select>
         </div>
@@ -733,6 +795,27 @@ a.app:hover{transform:translateY(-4px);border-color:var(--brand);box-shadow:0 18
       <section class="tab" data-tab="dashboard/apps">
         <div class="head"><span class="ico"><i class="fa-solid fa-grip"></i></span><div><h2>Sneh Elastic Web Apps</h2><p class="muted">Quick access across our websites.</p></div></div>
         <div class="apps" id="apps"></div>
+      </section>
+
+      <section class="tab" data-tab="dashboard/help">
+        <div class="head"><span class="ico"><i class="fa-solid fa-life-ring"></i></span><div><h2>Help &amp; Support</h2><p class="muted">Answers to common questions, and how to reach us.</p></div></div>
+        <div class="grid2">
+          <a class="box linkbox" href="https://help.snehelastic.com" target="_blank" rel="noopener"><h3><i class="fa-solid fa-headset"></i>Visit the help desk</h3><p class="muted">Ask a question or raise a request with our team.</p></a>
+          <div class="box"><h3><i class="fa-solid fa-keyboard"></i>Keyboard shortcuts</h3>
+            <ul class="rows"><li><span>Open quick actions</span><kbd>Ctrl / &#8984; K</kbd></li><li><span>Close a window</span><kbd>Esc</kbd></li></ul></div>
+        </div>
+        <div class="box faq" data-en><h3><i class="fa-solid fa-circle-question"></i>Frequently asked questions</h3>
+          <details><summary>How do I add another account?</summary><p>Use the + button next to your profile at the bottom of the menu (on a phone, tap your avatar at the top and choose Add another account). Sign in with the other account and switch between them any time. Up to 5 accounts can stay signed in on one device.</p></details>
+          <details><summary>I forgot my password.</summary><p>On the sign-in page, type your email and choose &ldquo;Forgot your password?&rdquo;. We will email you a reset link. You can also choose &ldquo;Email me a sign-in link&rdquo; to sign in without a password.</p></details>
+          <details><summary>What is the screen lock PIN?</summary><p>A 4-digit PIN that hides your dashboard on this device after you have been away, or when you open the portal in a new browser session. It is a screen lock, not 2-Step Verification. You can set it up in Account Settings. If you are locked out, contact the help desk.</p></details>
+          <details><summary>How is my business address used?</summary><p>It is used for invoicing and for contacting or delivering to your business. You can add a map pin so that our team can find the exact location.</p></details>
+          <details><summary>I cannot find my invoice.</summary><p>Enter the invoice number exactly as printed, for example SET/2026/00125. Only invoices linked to your account are shown. If it is still missing, contact the help desk with the invoice number.</p></details>
+          <details><summary>How do I delete my account?</summary><p>Go to Account Settings and open the Danger zone. Deleting your account is permanent. Records that we must keep by law, such as invoices, may be retained.</p></details>
+        </div>
+        <div class="box"><h3><i class="fa-solid fa-circle-info"></i>About</h3>
+          <dl><div><dt>Portal</dt><dd>Sneh Elastic Account Portal</dd></div><div><dt>Terms version</dt><dd>2026-12-08</dd></div>
+          <div class="full"><dd><a class="link" data-go="terms" href="#/terms">Terms &amp; Conditions</a> &middot; <a class="link" data-go="privacy" href="#/privacy">Privacy Policy</a></dd></div></dl>
+        </div>
       </section>
     </main>
   </div>
@@ -752,6 +835,14 @@ a.app:hover{transform:translateY(-4px);border-color:var(--brand);box-shadow:0 18
   <div class="modal"><h3>Account ID</h3><div id="qrBox"></div><p class="uid" id="fullUid"></p>
     <div class="actions" style="justify-content:center"><button class="btn btn-primary" data-action="copyUid"><i class="fa-solid fa-copy"></i>Copy</button><button class="btn btn-ghost" data-action="close">Close</button></div>
   </div>
+</div>
+
+<div class="overlay" id="acctModal" hidden role="dialog" aria-modal="true" aria-label="Accounts">
+  <div class="modal"><h3>Accounts on this device</h3><p class="muted">Sign in to more than one account and switch between them.</p>
+    <ul class="acct-list" id="acctList"></ul>
+    <button class="btn btn-primary block" data-action="addAccount">+ Add another account</button>
+    <p class="muted" style="margin:.8rem 0" id="acctLimit" hidden>You can keep up to {n} accounts signed in on this device.</p>
+    <button class="link" data-action="close">Close (Esc)</button></div>
 </div>
 
 <div class="overlay" id="cmdModal" hidden role="dialog" aria-modal="true" aria-label="Quick actions">
@@ -1082,7 +1173,49 @@ const HI = {
  "Add your company tax ID": "अपनी कंपनी का टैक्स ID जोड़ें",
  "Add your GSTIN or PAN": "अपना GSTIN या PAN जोड़ें",
  "Add your business address": "अपना बिज़नेस पता जोड़ें",
- "Set a screen lock PIN (optional)": "स्क्रीन लॉक PIN सेट करें (वैकल्पिक)"
+ "Set a screen lock PIN (optional)": "स्क्रीन लॉक PIN सेट करें (वैकल्पिक)",
+ "Adding another account. Sign in with the account you want to add.": "दूसरा अकाउंट जोड़ा जा रहा है। जिस अकाउंट को जोड़ना है उसमें साइन इन करें।",
+ "Back to my account": "मेरे अकाउंट पर वापस",
+ "Accounts on this device": "इस डिवाइस के अकाउंट",
+ "Sign in to more than one account and switch between them.": "एक से ज़्यादा अकाउंट में साइन इन करें और उनके बीच बदलें।",
+ "Add another account": "दूसरा अकाउंट जोड़ें",
+ "+ Add another account": "+ दूसरा अकाउंट जोड़ें",
+ "Manage accounts": "अकाउंट मैनेज करें",
+ "Switch": "बदलें",
+ "Active": "चालू",
+ "Remove": "हटाएँ",
+ "That account is already added.": "यह अकाउंट पहले से जुड़ा है।",
+ "You can keep up to {n} accounts signed in on this device.": "आप इस डिवाइस पर अधिकतम {n} अकाउंट साइन इन रख सकते हैं।",
+ "Appearance and accessibility": "दिखावट और सुलभता",
+ "Text size": "टेक्स्ट का आकार",
+ "Normal": "सामान्य",
+ "Large": "बड़ा",
+ "Extra large": "बहुत बड़ा",
+ "Compact layout": "कॉम्पैक्ट लेआउट",
+ "Tighter spacing to fit more on screen. Saved on this device.": "कम जगह में ज़्यादा दिखाता है। इसी डिवाइस पर सेव होता है।",
+ "Privacy on screen": "स्क्रीन पर प्राइवेसी",
+ "Hide my email and phone": "मेरा ईमेल और फ़ोन छिपाएँ",
+ "Partly hides them on the overview. Saved on this device.": "ओवरव्यू पर इन्हें आंशिक रूप से छिपाता है। इसी डिवाइस पर सेव होता है।",
+ "Behaviour": "व्यवहार",
+ "Open this page after signing in": "साइन इन के बाद यह पेज खोलें",
+ "Sign out automatically after inactivity": "निष्क्रिय रहने पर अपने-आप साइन आउट",
+ "Never": "कभी नहीं",
+ "1 hour": "1 घंटा",
+ "4 hours": "4 घंटे",
+ "12 hours": "12 घंटे",
+ "Ask before logging out": "लॉगआउट से पहले पूछें",
+ "Log out of this account?": "क्या इस अकाउंट से लॉगआउट करें?",
+ "Help & Support": "सहायता और सपोर्ट",
+ "Answers to common questions, and how to reach us.": "आम सवालों के जवाब, और हमसे संपर्क कैसे करें।",
+ "Visit the help desk": "हेल्प डेस्क खोलें",
+ "Ask a question or raise a request with our team.": "हमारी टीम से सवाल पूछें या अनुरोध भेजें।",
+ "Keyboard shortcuts": "कीबोर्ड शॉर्टकट",
+ "Open quick actions": "क्विक एक्शन खोलें",
+ "Close a window": "विंडो बंद करें",
+ "Frequently asked questions": "अक्सर पूछे जाने वाले सवाल",
+ "About": "जानकारी",
+ "Portal": "पोर्टल",
+ "Terms version": "शर्तों का वर्शन"
 };
 let lang = 'en';
 try { if (localStorage.getItem('lang') === 'hi') lang = 'hi'; } catch (e) {}
@@ -1128,12 +1261,17 @@ const store = {
 /* =========================================================
    2. BACKEND (Firebase, plus a demo for local preview)
    ========================================================= */
-function firebaseBackend() {
-  firebase.initializeApp(CONFIG.firebase);
+/* Every account on this device lives in its own Firebase app ("slot"), so several users can stay signed in at once. */
+const appFor = slot => {
+  const name = slot === '0' ? '[DEFAULT]' : 'acct' + slot;
+  return firebase.apps.find(a => a.name === name) || (slot === '0' ? firebase.initializeApp(CONFIG.firebase) : firebase.initializeApp(CONFIG.firebase, name));
+};
+function firebaseBackend(slot) {
+  const app = appFor(slot);
   if (CONFIG.appCheckSiteKey && firebase.appCheck) {
-    try { firebase.appCheck().activate(CONFIG.appCheckSiteKey, true); } catch (e) { console.error(e); }
+    try { firebase.appCheck(app).activate(CONFIG.appCheckSiteKey, true); } catch (e) { console.error(e); }
   }
-  const auth = firebase.auth(), db = firebase.firestore();
+  const auth = app.auth(), db = app.firestore();
   const ref = uid => db.collection(CONFIG.usersCollection).doc(uid);
   const provider = name => {
     if (name === 'google') return new firebase.auth.GoogleAuthProvider();
@@ -1148,6 +1286,7 @@ function firebaseBackend() {
     signUp: async (e, p) => (await auth.createUserWithEmailAndPassword(e, p)).user,
     social: async n => (await auth.signInWithPopup(provider(n))).user,
     signOut: () => auth.signOut(),
+    signOutSlot: s => appFor(s).auth().signOut(),
     now: () => firebase.firestore.FieldValue.serverTimestamp(),
     sendLink: e => auth.sendSignInLinkToEmail(e, { url: location.origin + location.pathname, handleCodeInApp: true }),
     isLink: href => auth.isSignInWithEmailLink(href),
@@ -1187,13 +1326,13 @@ function firebaseBackend() {
   };
 }
 
-function demoBackend() {
-  let user = JSON.parse(store.get('demoUser') || 'null');
-  let data = JSON.parse(store.get('demoData') || 'null');
+function demoBackend(slot) {
+  let user = JSON.parse(store.get('demoUser' + slot) || 'null');
+  let data = JSON.parse(store.get('demoData' + slot) || 'null');
   let listener = () => {};
   const linked = ['password'];
-  const emit = u => { user = u; store.set('demoUser', u ? JSON.stringify(u) : null); listener(u); };
-  const make = email => ({ uid: 'DEMO-USER-0000', email, emailVerified: false });
+  const emit = u => { user = u; store.set('demoUser' + slot, u ? JSON.stringify(u) : null); listener(u); };
+  const make = email => ({ uid: 'DEMO-USER-' + slot, email, emailVerified: false });
   return {
     onAuth(cb) { listener = cb; setTimeout(() => cb(user), 200); },
     user: () => user,
@@ -1201,6 +1340,7 @@ function demoBackend() {
     async signUp(e) { data = null; const u = make(e); emit(u); return u; },
     async social() { const u = make('demo@example.com'); emit(u); return u; },
     async signOut() { emit(null); },
+    async signOutSlot(s) { store.set('demoUser' + s, null); },
     now: () => new Date().toISOString(),
     async sendLink() {},
     isLink: href => /[?&]demoLink=1/.test(href),
@@ -1213,8 +1353,8 @@ function demoBackend() {
     async resetPassword() {}, async verifyEmail() {}, async changeEmail() {}, async reauth() {},
     hasPassword: () => true,
     async load() { return data; },
-    async save(uid, d) { data = Object.assign({}, data, d); store.set('demoData', JSON.stringify(data)); },
-    async remove() { data = null; store.set('demoData', null); emit(null); },
+    async save(uid, d) { data = Object.assign({}, data, d); store.set('demoData' + slot, JSON.stringify(data)); },
+    async remove() { data = null; store.set('demoData' + slot, null); emit(null); },
     async invoice() { return null; }
   };
 }
@@ -1323,12 +1463,83 @@ $$('[data-country]').forEach(host => {
 });
 
 /* =========================================================
+   MULTIPLE ACCOUNTS ON ONE DEVICE
+   ========================================================= */
+const MAX_ACCOUNTS = 5;
+const dev = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+};
+const readAccounts = () => { try { const a = JSON.parse(dev.get('accounts') || '[]'); return Array.isArray(a) ? a.filter(x => x && /^[0-9]$/.test(x.slot)) : []; } catch (e) { return []; } };
+const writeAccounts = list => dev.set('accounts', JSON.stringify(list));
+let slot = /^[0-9]$/.test(dev.get('activeSlot') || '') ? dev.get('activeSlot') : '0';
+let adding = store.get('adding');     // set while the person is signing in to an extra account
+const initialsOf = a => {
+  const t = (a.name || a.email || '?').trim(), w = t.split(/[\s@.]+/).filter(Boolean);
+  return (w.length > 1 ? w[0][0] + w[1][0] : t.slice(0, 2)).toUpperCase();
+};
+function reloadTo(next) {
+  dev.set('activeSlot', next);
+  store.set('adding', null); store.set('unlocked', null); store.set('pinTries', null); store.set('wanted', null);
+  history.replaceState(null, '', location.pathname + location.search + url('dashboard'));
+  location.reload();
+}
+/* called once a profile has loaded. Returns false when the account was already added in another slot. */
+async function rememberAccount(user) {
+  const list = readAccounts(), email = (user.email || '').toLowerCase();
+  const dup = email && list.find(a => a.slot !== slot && (a.email || '').toLowerCase() === email);
+  if (dup) {
+    try { await backend.signOut(); } catch (e) { console.error(e); }
+    store.set('notice', 'That account is already added.');
+    reloadTo(dup.slot); return false;
+  }
+  const rec = { slot, email: user.email || '', name: profile.fullName || user.displayName || '' };
+  const i = list.findIndex(a => a.slot === slot);
+  if (i < 0) list.push(rec); else list[i] = rec;
+  writeAccounts(list);
+  if (adding) { adding = null; store.set('adding', null); $('#addBanner').hidden = true; }
+  return true;
+}
+function renderAccounts() {
+  const list = readAccounts(), full = list.length >= MAX_ACCOUNTS;
+  const chips = list.map(a => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'acct-chip' + (a.slot === slot ? ' on' : ''); b.textContent = initialsOf(a);
+    b.title = (a.name ? a.name + ' - ' : '') + a.email; b.setAttribute('aria-label', b.title);
+    b.dataset.action = a.slot === slot ? 'accounts' : 'switchTo'; b.dataset.slot = a.slot;
+    return b;
+  });
+  if (!full) {
+    const add = document.createElement('button');
+    add.type = 'button'; add.className = 'acct-add'; add.textContent = '+'; add.dataset.action = 'addAccount';
+    add.title = tr('Add another account'); add.setAttribute('aria-label', add.title); chips.push(add);
+  }
+  $('#acctRow').replaceChildren(...chips);
+  $('#acctList').replaceChildren(...list.map(a => {
+    const li = document.createElement('li'), av = document.createElement('span'), who = document.createElement('span');
+    av.className = 'avatar'; av.textContent = initialsOf(a);
+    who.className = 'who'; const n = document.createElement('b'), m = document.createElement('span');
+    n.textContent = a.name || a.email; m.textContent = a.email; who.append(n, m); li.append(av, who);
+    if (a.slot === slot) { const t = document.createElement('span'); t.className = 'badge'; t.textContent = tr('Active'); li.append(t); }
+    else {
+      const sw = document.createElement('button'), rm = document.createElement('button');
+      sw.type = rm.type = 'button'; sw.className = 'btn btn-ghost'; sw.dataset.action = 'switchTo'; sw.dataset.slot = a.slot; sw.textContent = tr('Switch');
+      rm.className = 'link'; rm.dataset.action = 'forgetAccount'; rm.dataset.slot = a.slot; rm.textContent = tr('Remove');
+      li.append(sw, rm);
+    }
+    return li;
+  }));
+  $('#acctModal [data-action="addAccount"]').hidden = full;
+  $('#acctLimit').hidden = !full; $('#acctLimit').textContent = tr('You can keep up to {n} accounts signed in on this device.', { n: MAX_ACCOUNTS });
+}
+
+/* =========================================================
    5. ROUTER (a separate URL for every page)
    ========================================================= */
 const TITLES = {
   'login': 'Sign In', 'signup': 'Create Account', 'terms': 'Terms & Conditions', 'privacy': 'Privacy Policy',
   'dashboard': 'Dashboard', 'dashboard/profile': 'Edit Profile', 'dashboard/business': 'Business Details',
-  'dashboard/invoices': 'Invoice Lookup', 'dashboard/settings': 'Account Settings', 'dashboard/apps': 'Apps'
+  'dashboard/invoices': 'Invoice Lookup', 'dashboard/settings': 'Account Settings', 'dashboard/apps': 'Apps', 'dashboard/help': 'Help & Support'
 };
 const LEGAL = ['terms', 'privacy'];
 const pathMode = CONFIG.routing === 'path' && location.protocol !== 'file:';
@@ -1336,6 +1547,7 @@ const url = r => pathMode ? '/' + r : '#/' + r;
 const cleanUrl = r => pathMode ? url(r) : location.pathname + url(r);
 const current = () => (pathMode ? location.pathname : location.hash.replace(/^#/, '')).replace(/^\/+|\/+$/g, '');
 
+const defaultPage = () => { const d = ((profile || {}).preferences || {}).defaultPage; return d && Object.prototype.hasOwnProperty.call(TITLES, d) && d.startsWith('dashboard') ? d : 'dashboard'; };
 let backend, session = null, profile = {}, ready = false, locked = false, cameFrom = '', shown = '';
 // the page a signed-out visitor asked for, so we can return there after sign-in
 let wanted = (v => (v && Object.prototype.hasOwnProperty.call(TITLES, v) && v.startsWith('dashboard')) ? v : null)(store.get('wanted'));
@@ -1357,7 +1569,7 @@ function render() {
   const isLegal = LEGAL.includes(r), isAuth = r === 'login' || r === 'signup';
   if (!isLegal) {
     if (!session && !isAuth) { setWanted(r); r = 'login'; }
-    if (session && isAuth) { r = wanted || 'dashboard'; setWanted(null); }
+    if (session && isAuth) { r = wanted || defaultPage(); setWanted(null); }
   }
   if (current() !== r) history.replaceState(null, '', url(r));
   document.title = tr(TITLES[r]) + ' | Sneh Elastic Account';
@@ -1371,6 +1583,7 @@ function render() {
   } else if (!session) {
     const signup = r === 'signup';
     $('#paneLogin').hidden = signup; $('#paneSignup').hidden = !signup;
+    $('#addBanner').hidden = !adding;
     if (shown !== r && matchMedia('(min-width: 900px)').matches) {
       const first = $(signup ? '#signupForm [name="email"]' : '#loginForm [name="email"]');
       if (first) first.focus({ preventScroll: true });
@@ -1398,6 +1611,11 @@ async function loadSession(user) {
     session = null; profile = {}; locked = false; ready = true;
     $$('#appView form').forEach(f => f.reset()); $('#invoiceResult').hidden = true;
     $$('.overlay').forEach(o => o.hidden = true);
+    if (!adding) {   // this slot has no signed-in user: forget it and move to another account if there is one
+      const all = readAccounts(), rest = all.filter(a => a.slot !== slot);
+      if (rest.length !== all.length) writeAccounts(rest);
+      if (rest.length) { reloadTo(rest[0].slot); return; }
+    }
     render(); return;
   }
   try {
@@ -1405,6 +1623,8 @@ async function loadSession(user) {
     if (id !== loadId) return;
     session = user; profile = data || {};
     locked = hasPin() && store.get('unlocked') !== user.uid;
+    if (!await rememberAccount(user)) return;
+    if (id !== loadId) return;
     ready = true; fill(); render(); scrollTo(0, 0);
     if (data && user.email && data.email !== user.email) {
       backend.save(user.uid, { email: user.email }).catch(e => console.error(e));
@@ -1418,15 +1638,21 @@ async function loadSession(user) {
 
 const hasPin = () => !!(profile.pinHash || (profile.is2FAEnabled && profile.customPin));
 
+const masked = () => dev.get('maskData') === '1';
+const mask = (v, kind) => {
+  if (!v || !masked()) return v;
+  if (kind === 'email') { const [u, d] = v.split('@'); return u.slice(0, 2) + '***' + (d ? '@' + d : ''); }
+  return '*'.repeat(Math.max(0, v.length - 3)) + v.slice(-3);
+};
 const view = () => {
   const c = profile.selectedCountry ? country(profile.selectedCountry) : null;
   const phoneCode = profile.phoneCode || (c ? c.dial : '');
   return {
     fullName: profile.fullName || session.displayName || tr('Add your name'),
     company: profile.companyName || tr('Add company name'),
-    email: session.email || tr('Not available'),
+    email: mask(session.email, 'email') || tr('Not available'),
     countryName: c ? c.name : tr('Not set'),
-    fullPhone: profile.phone ? phoneCode + ' ' + profile.phone : tr('Not set'),
+    fullPhone: profile.phone ? phoneCode + ' ' + mask(profile.phone, 'phone') : tr('Not set'),
     address: (profile.advanceDetails || {}).address || tr('Not set'),
     regionName: tr(profile.regionMode === 'GLOBAL' ? 'Global' : 'India')
   };
@@ -1437,6 +1663,8 @@ function fill() {
   $$('[data-bind]').forEach(el => el.textContent = v[el.dataset.bind]);
   $$('.initials').forEach(el => el.textContent = !(profile.fullName || session.displayName) ? '--' : v.fullName.split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase());
   $('#shortUid').textContent = session.uid.slice(0, 8) + '...';
+  { const all = readAccounts(), me = all.find(a => a.slot === slot); if (me) { me.name = profile.fullName || session.displayName || me.name; writeAccounts(all); } }
+  renderAccounts();
   const h = new Date().getHours();
   $('#greeting').textContent = tr(h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + (profile.fullName ? ', ' + profile.fullName.split(' ')[0] : '');
 
@@ -1753,12 +1981,19 @@ function lockScreen() {
   if (!$('#ask').hidden) $('#askCancel').click();
   render(); $('#unlockForm').elements.pin.focus();
 }
-let lastActive = Date.now();
-const idleCheck = () => { if (Date.now() - lastActive > (Number((profile.preferences || {}).lockMinutes) || CONFIG.idleLockMinutes) * 60000) lockScreen(); };
+let lastActive = Date.now(), loggingOut = false;
+const idleCheck = () => {
+  const limit = Number(prefs().autoLogout) || 0;
+  if (session && limit && Date.now() - lastActive > limit * 60000 && !loggingOut) { loggingOut = true; doLogout().finally(() => { loggingOut = false; }); return; }
+  if (Date.now() - lastActive > (Number((profile.preferences || {}).lockMinutes) || CONFIG.idleLockMinutes) * 60000) lockScreen(); };
 ['pointerdown', 'keydown', 'scroll'].forEach(ev => addEventListener(ev, () => { idleCheck(); lastActive = Date.now(); }, { passive: true }));
 setInterval(idleCheck, 15000);
 
 async function logout() {
+  if (prefs().confirmLogout && !window.confirm(tr('Log out of this account?'))) return;
+  return doLogout();
+}
+async function doLogout() {
   store.set('unlocked', null); store.set('pinTries', null); wanted = null;
   await backend.signOut();
   document.body.classList.remove('global');
@@ -1919,14 +2154,14 @@ function fillSettings() {
   $('#lockAfter').value = String(p.lockMinutes || CONFIG.idleLockMinutes);
   $$('[data-pref]').forEach(el => {
     if (el.type === 'checkbox') el.checked = !!p[el.dataset.pref];
-    else el.value = p[el.dataset.pref] || 'email';
+    else el.value = String(p[el.dataset.pref] || el.dataset.default || 'email');
   });
   $('#persist').checked = keepSignedIn();
   const meta = backend.meta(), when = t => t ? new Date(t).toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : tr('Not available');
   $('#createdAt').textContent = when(meta.creationTime);
   $('#lastLogin').textContent = when(meta.lastSignInTime);
   const have = backend.providers();
-  $('#methods').replaceChildren(...[['password', 'Email and password'], ['google.com', 'Google'], ['apple.com', 'Apple']].filter(([id]) => id !== 'apple.com' || have.includes('apple.com')).map(([id, label]) => {
+  $('#methods').replaceChildren(...[['password', 'Email and password'], ['google.com', 'Google'], ['apple.com', 'Apple']].map(([id, label]) => {
     const li = document.createElement('li'), name = document.createElement('span');
     name.textContent = tr(label); li.append(name);
     const linked = have.includes(id);
@@ -1956,6 +2191,18 @@ $('#persist').addEventListener('change', e => busy(null, async () => {
   try { localStorage.setItem('persist', keep ? 'local' : 'session'); } catch (err) {}
   toast('Preference saved.', 'success');
 }));
+/* device-only display settings */
+const applyDisplay = () => {
+  document.documentElement.style.fontSize = (dev.get('textSize') || '100') + '%';
+  document.body.classList.toggle('compact', dev.get('compact') === '1');
+};
+applyDisplay();
+$('#textSize').value = dev.get('textSize') || '100';
+$('#compact').checked = dev.get('compact') === '1';
+$('#maskData').checked = masked();
+$('#textSize').addEventListener('change', e => { dev.set('textSize', e.target.value); applyDisplay(); });
+$('#compact').addEventListener('change', e => { dev.set('compact', e.target.checked ? '1' : '0'); applyDisplay(); });
+$('#maskData').addEventListener('change', e => { dev.set('maskData', e.target.checked ? '1' : '0'); if (session) fill(); });
 let calm = false;
 try { calm = localStorage.getItem('calm') === '1'; } catch (e) {}
 document.body.classList.toggle('calm', calm);
@@ -2000,6 +2247,24 @@ const actions = {
     fillSettings(); toast('Sign-in method linked.', 'success');
   },
   google() { clearAlert(); return social('google'); },
+  apple() { clearAlert(); return social('apple'); },
+  accounts() { renderAccounts(); $('#acctModal').hidden = false; },
+  switchTo(btn) { reloadTo(btn.dataset.slot); },
+  addAccount() {
+    const list = readAccounts();
+    if (list.length >= MAX_ACCOUNTS) { toast('You can keep up to {n} accounts signed in on this device.', 'error', { n: MAX_ACCOUNTS }); return; }
+    const next = [...'0123456789'].find(n => n !== slot && !list.some(a => a.slot === n));
+    store.set('adding', slot); store.set('unlocked', null); store.set('wanted', null);
+    dev.set('activeSlot', next);
+    history.replaceState(null, '', location.pathname + location.search + url('login'));
+    location.reload();
+  },
+  cancelAdd() { reloadTo(adding || readAccounts()[0].slot); },
+  async forgetAccount(btn) {
+    await backend.signOutSlot(btn.dataset.slot);
+    writeAccounts(readAccounts().filter(a => a.slot !== btn.dataset.slot));
+    renderAccounts();
+  },
   async forgot() {
     const f = $('#loginForm').elements, email = f.email.value.trim();
     clearAlert();
@@ -2081,7 +2346,7 @@ document.addEventListener('click', e => {
   const el = e.target.closest('[data-action]');
   if (el && actions[el.dataset.action]) {
     const name = el.dataset.action;
-    busy(['eye', 'close', 'back'].includes(name) ? null : el, async () => actions[name](el), ['google', 'emailLink', 'forgot'].includes(name) ? authFail : fail);
+    busy(['eye', 'close', 'back'].includes(name) ? null : el, async () => actions[name](el), ['google', 'apple', 'emailLink', 'forgot'].includes(name) ? authFail : fail);
   }
 });
 
@@ -2099,7 +2364,7 @@ $('#cmdInput').addEventListener('keydown', e => { if (e.key === 'Enter') { const
 document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && session && !locked) { e.preventDefault(); actions.cmd(); }
   if (e.key === 'Escape') {
-    $('#qrModal').hidden = $('#cmdModal').hidden = true;
+    $('#qrModal').hidden = $('#cmdModal').hidden = $('#acctModal').hidden = true;
     if (!$('#ask').hidden) $('#askCancel').click();
   }
 });
@@ -2159,7 +2424,7 @@ const fixedText = [];
 (function () {
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let node; (node = walker.nextNode());) {
-    if (node.parentElement.closest('script, #language, [data-legal]')) continue;
+    if (node.parentElement.closest('script, #language, [data-legal], [data-en]')) continue;
     const key = node.nodeValue.trim().replace(/\s+/g, ' ');
     if (HI[key]) { const raw = node.nodeValue; fixedText.push(() => node.nodeValue = raw.replace(raw.trim(), () => tr(key))); }
   }
@@ -2227,12 +2492,13 @@ function stop(msg) {
 const wantsDemo = isLocal && new URLSearchParams(location.search).has('demo');
 if (configured && !wantsDemo) {
   if (!window.firebase) { stop('The service did not load. Check your internet and refresh the page.'); return; }
-  backend = firebaseBackend();
+  backend = firebaseBackend(slot);
 } else if (isLocal) {
-  backend = demoBackend(); $('#demoBar').hidden = false;
+  backend = demoBackend(slot); $('#demoBar').hidden = false;
 } else {
   stop('The portal is being set up. (Firebase config missing)'); return;
 }
+{ const n = store.get('notice'); if (n) { store.set('notice', null); setTimeout(() => toast(n), 700); } }
 const linkPending = !!(backend.isLink && backend.isLink(location.href));
 if (linkPending) holdAuth = true;
 backend.onAuth(user => { if (!holdAuth) loadSession(user); });
