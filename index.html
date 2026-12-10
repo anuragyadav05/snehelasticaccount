@@ -178,50 +178,100 @@ a{color:inherit;text-decoration:none}
 .legal a{color:var(--link);font-weight:700}
 
 /* ---------- dashboard ---------- */
-.top{background:linear-gradient(110deg,var(--brand),#1c1f69 60%,var(--brand-deep));color:#fff;padding:1.6rem 1rem}
-.wrap{max-width:1180px;margin:0 auto}
-.top .wrap{display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap}
-.ring{flex:none}
-.avatar{width:72px;height:72px;border-radius:22px;background:#0d0f2e;border:3px solid var(--accent);display:grid;place-items:center;font:800 1.4rem Montserrat,sans-serif;color:var(--accent)}
-.who{flex:1;min-width:180px;overflow-wrap:anywhere}
-.who h1{font-size:1.35rem}
-.tools{display:flex;gap:.6rem}
-.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:12px;padding:.55rem .9rem;font-size:.76rem;display:inline-flex;gap:.5rem;align-items:center;justify-content:center;height:42px}
-.chip:hover{background:rgba(255,255,255,.18)}
+#appView{min-height:100vh;display:grid;grid-template-columns:268px minmax(0,1fr)}
+.side{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;gap:1.4rem;padding:1.4rem 1rem 1rem;color:#fff;overflow:hidden;isolation:isolate;background:linear-gradient(170deg,#2d3192 0%,#1a1d63 55%,#10123d 100%)}
+.side::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.6px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}
+.side .blob{width:260px;height:260px;background:#7c5cf0;left:-100px;bottom:-90px;opacity:.4}
+.side-brand{display:flex;align-items:center;gap:.7rem;padding:0 .4rem}
+.side-brand img{width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:0 6px 16px -6px rgba(0,0,0,.6)}
+.side-brand b{font:700 1rem Montserrat,sans-serif;display:block;line-height:1.2}
+.side-brand small{opacity:.7;font-size:.72rem}
+nav{display:flex;flex-direction:column;gap:.3rem}
+nav a{position:relative;display:flex;align-items:center;gap:.8rem;padding:.78rem .9rem;border-radius:14px;color:rgba(255,255,255,.78);font-weight:600;font-size:.88rem;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
+nav a:hover{background:rgba(255,255,255,.09);color:#fff;transform:translateX(3px)}
+nav a i{width:20px;text-align:center}
+nav a[aria-current="page"]{background:#fff;color:var(--brand);box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+nav a[aria-current="page"] i{color:var(--brand)}
+.side-user{margin-top:auto;display:flex;align-items:center;gap:.7rem;padding:.7rem;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
+.side-user .who{flex:1;min-width:0;font-size:.82rem}
+.side-user .who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-user .who span{opacity:.7;font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.side-user button{background:none;border:0;color:#fff;opacity:.8;min-width:44px;min-height:44px;border-radius:12px}
+.side-user button:hover{background:rgba(255,255,255,.14);opacity:1}
+.avatar{flex:none;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#6d5ae6);color:#fff;display:grid;place-items:center;font:800 .85rem Montserrat,sans-serif}
+.avatar.big{width:72px;height:72px;font-size:1.4rem;border:3px solid rgba(255,255,255,.55);box-shadow:0 10px 26px -10px rgba(0,0,0,.6)}
+
 .narrow{display:none}
-.layout{max-width:1180px;margin:0 auto;padding:1.2rem 1rem 4rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:1.2rem;align-items:start}
-nav{display:flex;flex-direction:column;gap:.45rem;position:sticky;top:1rem}
-nav a{display:flex;align-items:center;gap:.75rem;padding:.75rem .9rem;background:var(--card);border:1px solid var(--line);border-radius:14px;font-weight:600;font-size:.86rem;white-space:nowrap;transition:transform .2s ease,border-color .2s}
-nav a:hover{transform:translateX(3px);border-color:var(--brand)}
-nav a i{width:20px;text-align:center;color:var(--link)}
-nav a[aria-current="page"]{background:var(--brand);border-color:var(--brand);color:#fff}
-nav a[aria-current="page"] i{color:var(--accent)}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:1.6rem;min-height:520px}
+.content{min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem clamp(1rem,3vw,2rem);background:rgba(245,246,251,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tb-brand{display:none;align-items:center;gap:.6rem;font:700 .95rem Montserrat,sans-serif}
+.tb-brand img{width:34px;height:34px;border-radius:50%}
+.search{display:flex;align-items:center;gap:.6rem;min-height:42px;min-width:260px;padding:0 1rem;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--muted);font-size:.84rem}
+.search:hover{border-color:var(--brand)}
+.search kbd{margin-left:auto;font:600 .7rem ui-monospace,monospace;border:1px solid var(--line);border-radius:6px;padding:.1rem .4rem;background:var(--soft)}
+.tools{display:flex;gap:.5rem;align-items:center}
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:42px;padding:0 .9rem;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:.8rem;font-weight:600;color:var(--text);transition:border-color .2s,transform .2s}
+.chip:hover{border-color:var(--brand);transform:translateY(-1px)}
+.tb-logout{display:none}
+.panel{width:100%;max-width:1080px;margin:0 auto;padding:1.4rem clamp(1rem,3vw,2rem) 4rem}
 .tab{animation:in .4s ease}
-.head{border-bottom:1px solid var(--line);padding-bottom:.9rem;margin-bottom:1.2rem}
-.head h2{font-size:1.2rem;color:var(--link)}
-.box{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:1.2rem}
-.box h3{font-size:.86rem;margin-bottom:.8rem}
-.box+.box,.box+.grid3,.grid3+.box{margin-top:1rem}
+.tab>*+*{margin-top:1rem}
+.head{display:flex;align-items:center;gap:1rem;margin-bottom:.4rem}
+.head h2{font-size:1.35rem}
+.ico{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(45,49,146,.1);color:var(--brand);font-size:1.05rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.3rem;box-shadow:0 1px 2px rgba(21,24,63,.04),0 12px 28px -22px rgba(21,24,63,.35)}
+.box h3{font-size:.92rem;margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem}
+.box h3 i{color:var(--brand)}
+.box .box{background:var(--soft);box-shadow:none}
 .grid3>.box{margin-top:0}
 .box .stack>.grid2{gap:.85rem}
-.note{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:.7rem .9rem;font-size:.82rem;overflow-wrap:anywhere}
-dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.note{background:var(--soft);border:1px dashed var(--line);border-radius:12px;padding:.7rem .9rem;font-size:.82rem;overflow-wrap:anywhere}
+.sec{font-size:.95rem;margin:1.6rem 0 .2rem}
+
+/* overview */
+.hero-card{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;color:#fff;padding:clamp(1.2rem,3vw,2rem);display:flex;align-items:center;gap:1.3rem;flex-wrap:wrap;background:linear-gradient(120deg,#2d3192 0%,#1c1f69 60%,#12154a 100%);box-shadow:0 24px 50px -28px rgba(45,49,146,.8)}
+.hero-card::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.15) 1px,transparent 1.6px);background-size:26px 26px;-webkit-mask-image:linear-gradient(110deg,#000,transparent 70%);mask-image:linear-gradient(110deg,#000,transparent 70%)}
+.hero-card .blob{width:300px;height:300px;right:-80px;top:-120px;background:#8b6cf6;opacity:.45}
+.hero-main{display:flex;align-items:center;gap:1.1rem;flex:1;min-width:240px}
+.hero-main h2{font-size:clamp(1.25rem,2.4vw,1.7rem);line-height:1.25;overflow-wrap:anywhere}
+.hero-main .co{color:#d6ccff;font-weight:600;overflow-wrap:anywhere}
+.pill{display:inline-flex;align-items:center;gap:.4rem;margin-top:.5rem;padding:.2rem .7rem;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);font-size:.74rem;font-weight:600}
+.ring-wrap{display:flex;align-items:center;gap:.9rem;padding:.8rem 1.1rem;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+.ring-wrap svg{width:76px;height:76px;transform:rotate(-90deg)}
+.rg-bg,.rg{fill:none;stroke-width:4}
+.rg-bg{stroke:rgba(255,255,255,.2)}
+.rg{stroke:#c4b5fd;stroke-linecap:round;stroke-dasharray:119.38;stroke-dashoffset:119.38;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1),stroke .3s}
+.ring-wrap strong{display:block;font:800 1.5rem Montserrat,sans-serif;line-height:1}
+.ring-wrap small{opacity:.8;font-size:.72rem}
+.stat{display:flex;align-items:center;gap:.9rem;animation:in .45s ease backwards}
+.stat .ico{width:44px;height:44px}
+.stat.good .ico{background:#e6f6ef;color:var(--ok)}
+.stat.warn .ico{background:#fff4de;color:#a46700}
+.stat .muted{display:block;font-size:.74rem;font-weight:600}
+.stat strong{display:block;font:800 1.1rem Montserrat,sans-serif;overflow-wrap:anywhere}
+.stat .link{padding:0;min-height:24px;font-size:.76rem}
+.grid3>:nth-child(2),.qa>:nth-child(2),.apps>:nth-child(2){animation-delay:.07s}
+.grid3>:nth-child(3),.qa>:nth-child(3),.apps>:nth-child(3){animation-delay:.14s}
+.qa>:nth-child(4),.apps>:nth-child(4){animation-delay:.21s}.qa>:nth-child(5),.apps>:nth-child(5){animation-delay:.28s}.apps>:nth-child(6){animation-delay:.35s}
+.todo{list-style:none;display:grid;gap:.4rem}
+.todo a{display:flex;align-items:center;gap:.7rem;padding:.65rem .8rem;border-radius:12px;background:var(--soft);font-size:.86rem;font-weight:600;transition:background .2s,transform .2s}
+.todo a:hover{background:rgba(45,49,146,.08);transform:translateX(3px)}
+.todo a i:first-child{color:var(--brand);width:18px;text-align:center}
+.todo a i:last-child{margin-left:auto;color:var(--muted);font-size:.75rem}
+.qa{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.8rem}
+.qa>*{display:flex;flex-direction:column;align-items:flex-start;gap:.7rem;padding:1.1rem;text-align:left;border-radius:18px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:.86rem;animation:in .45s ease backwards;transition:transform .25s ease,border-color .2s,box-shadow .25s}
+.qa>*:hover{transform:translateY(-4px);border-color:var(--brand);box-shadow:0 18px 30px -22px rgba(45,49,146,.7)}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 1rem}
 dl .full{grid-column:1/-1}
-dt{font-size:.7rem;color:var(--muted);font-weight:700}
-dd{font-weight:600;font-size:.9rem;overflow-wrap:anywhere}
-.stat strong{display:block;font:800 1.35rem Montserrat,sans-serif;color:var(--link);overflow-wrap:anywhere}
-.stat,.app{animation:in .45s ease backwards}
-.grid3>:nth-child(2),.apps>:nth-child(2){animation-delay:.07s}
-.grid3>:nth-child(3),.apps>:nth-child(3){animation-delay:.14s}
-.apps>:nth-child(4){animation-delay:.21s}.apps>:nth-child(5){animation-delay:.28s}.apps>:nth-child(6){animation-delay:.35s}
+dt{font-size:.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+dd{font-weight:600;font-size:.92rem;overflow-wrap:anywhere}
 .actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
 .badge{display:inline-block;border-radius:99px;padding:.15rem .65rem;font-size:.7rem;font-weight:700;border:1px solid currentColor}
 .apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
-.app{display:flex;gap:.9rem;align-items:center;padding:1rem;border:1px solid var(--line);border-radius:18px;background:var(--soft);transition:transform .25s ease,border-color .2s}
-a.app:hover{transform:translateY(-3px);border-color:var(--brand)}
-.app b{display:block;font-size:.86rem;overflow-wrap:anywhere}
-.app .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:none}
+.app{display:flex;gap:.9rem;align-items:center;padding:1.1rem;border:1px solid var(--line);border-radius:18px;background:var(--card);animation:in .45s ease backwards;transition:transform .25s ease,border-color .2s,box-shadow .25s}
+a.app:hover{transform:translateY(-4px);border-color:var(--brand);box-shadow:0 18px 30px -22px rgba(45,49,146,.7)}
+.app b{display:block;font-size:.88rem;overflow-wrap:anywhere}
+.app .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:none;object-fit:cover}
 .app.off{opacity:.6}
 .mapsearch{margin:.8rem 0}
 .mapsearch .input{min-width:0}
@@ -253,6 +303,7 @@ a.app:hover{transform:translateY(-3px);border-color:var(--brand)}
 .toast.error{border-color:#ff6b60}.toast.success{border-color:#34d399}
 .calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
 .calm .blob{display:none}
+.calm .rg{transition:none}
 
 @media(max-width:900px){
   #authView{display:flex;flex-direction:column}
@@ -265,28 +316,35 @@ a.app:hover{transform:translateY(-3px);border-color:var(--brand)}
   .form-wrap{margin:0 auto;padding:.4rem 0 0}
   .pane h1{font-size:1.45rem}
 }
-@media(max-width:820px){
-  .wide{display:none}
-  .narrow{display:inline}
-  .top{padding:.8rem .75rem}
-  .top .wrap{gap:.6rem}
-  .avatar{width:48px;height:48px;border-radius:15px;font-size:1rem;border-width:2px}
-  .who{min-width:0}
-  .who h1{font-size:1.05rem}
-  .who div{font-size:.85rem}
-  .tools{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
-  .chip{height:40px;padding:0 .3rem;gap:.35rem;font-size:.74rem;border-radius:10px;white-space:nowrap}
-  .layout{grid-template-columns:minmax(0,1fr);padding:.75rem .65rem calc(92px + env(safe-area-inset-bottom))}
-  nav{position:fixed;z-index:20;left:.5rem;right:.5rem;top:auto;bottom:calc(.5rem + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:5px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 36px -10px rgba(21,24,63,.4)}
-  nav a{flex-direction:column;justify-content:center;gap:.2rem;padding:.45rem 0;border:0;border-radius:15px;font-size:.6rem;min-height:48px}
-  nav a:hover{transform:none}
+@media(max-width:900px){
+  #appView{display:block}
+  .side{display:contents}
+  .side-brand,.side-user,.side .blob,.search,.tb-chip-wide{display:none}
+  .tb-brand{display:flex}
+  .topbar{padding:.55rem .8rem}
+  .tools{gap:.4rem}
+  .chip{min-width:40px;min-height:40px;padding:0 .7rem;border-radius:12px}
+  .tb-logout{display:inline-flex}
+  .panel{padding:1rem .8rem calc(92px + env(safe-area-inset-bottom))}
+  nav{position:fixed;z-index:20;left:.5rem;right:.5rem;bottom:calc(.5rem + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:5px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 36px -10px rgba(21,24,63,.4)}
+  nav a{flex-direction:column;justify-content:center;gap:.2rem;padding:.45rem 0;border-radius:15px;font-size:.6rem;min-height:48px;color:var(--muted)}
+  nav a:hover{transform:none;background:none;color:var(--brand)}
+  nav a[aria-current="page"]{background:var(--brand);color:#fff;box-shadow:none}
+  nav a[aria-current="page"] i{color:#fff}
   nav a i{font-size:1rem}
+  nav .wide{display:none}
+  nav .narrow{display:inline}
+  #cmdChip{display:inline-flex!important}
   #toasts{bottom:calc(88px + env(safe-area-inset-bottom))}
   .grid3{grid-template-columns:minmax(0,1fr)}
+  .hero-card{border-radius:22px;gap:1rem}
+  .ring-wrap{width:100%}
+  .avatar.big{width:58px;height:58px;font-size:1.15rem}
+  .qa{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:560px){.grid2,.apps,dl{grid-template-columns:minmax(0,1fr)}.panel{padding:1.1rem}}
+@media(max-width:560px){.grid2,.apps,dl{grid-template-columns:minmax(0,1fr)}.qa>*{padding:.9rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.blob{display:none}}
-@media print{nav,.top,#toasts,#demoBar{display:none!important}}
+@media print{nav,.side,.topbar,#toasts,#demoBar{display:none!important}#appView{display:block}}
 </style>
 </head>
 <body>
@@ -469,39 +527,74 @@ a.app:hover{transform:translateY(-3px);border-color:var(--brand)}
 
 <!-- ================= DASHBOARD: /dashboard/* ================= -->
 <div id="appView" hidden>
-  <header class="top"><div class="wrap">
-    <div class="ring"><div class="avatar" id="initials">--</div></div>
-    <div class="who">
-      <h1 data-bind="fullName">---</h1>
-      <div style="color:var(--accent);font-weight:600" data-bind="company">---</div>
-      <small><i class="fa-solid fa-earth-americas"></i> <span data-bind="countryName">---</span></small>
-    </div>
-    <div class="tools">
-      <button class="chip" data-action="qr" aria-label="Account ID QR code"><i class="fa-solid fa-qrcode"></i><span id="shortUid" class="wide">Account ID</span><span class="narrow">My QR</span></button>
-      <button class="chip" data-action="cmd" title="Ctrl / Cmd + K"><i class="fa-solid fa-bolt"></i><span class="wide">Quick actions</span><span class="narrow">Actions</span></button>
-      <button class="chip" data-action="logout"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></button>
-    </div>
-  </div></header>
-
-  <div class="layout">
+  <aside class="side">
+    <i class="blob"></i>
+    <div class="side-brand"><img data-logo alt="" width="42" height="42"><span><b>Sneh Elastic</b><small>Account portal</small></span></div>
     <nav id="nav" aria-label="Dashboard">
       <a data-go="dashboard"><i class="fa-solid fa-chart-pie"></i><span class="wide">Overview</span><span class="narrow">Home</span></a>
       <a data-go="dashboard/profile"><i class="fa-solid fa-user-pen"></i><span class="wide">Edit Profile</span><span class="narrow">Profile</span></a>
       <a data-go="dashboard/business"><i class="fa-solid fa-file-invoice"></i><span class="wide">Business Details</span><span class="narrow">Business</span></a>
       <a data-go="dashboard/invoices"><i class="fa-solid fa-receipt"></i><span class="wide">Invoice Lookup</span><span class="narrow">Invoices</span></a>
       <a data-go="dashboard/settings"><i class="fa-solid fa-gear"></i><span class="wide">Account Settings</span><span class="narrow">Settings</span></a>
-      <a data-go="dashboard/apps"><i class="fa-solid fa-globe"></i><span class="wide">Apps</span><span class="narrow">Apps</span></a>
+      <a data-go="dashboard/apps"><i class="fa-solid fa-grip"></i><span class="wide">Apps</span><span class="narrow">Apps</span></a>
     </nav>
+    <div class="side-user">
+      <span class="avatar initials">--</span>
+      <span class="who"><b data-bind="fullName">---</b><span data-bind="email"></span></span>
+      <button data-action="logout" aria-label="Logout" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+    </div>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <span class="tb-brand"><img data-logo alt="" width="34" height="34">Sneh Elastic</span>
+      <button class="search" data-action="cmd" title="Ctrl / Cmd + K"><i class="fa-solid fa-magnifying-glass"></i><span>Quick actions</span><kbd>Ctrl K</kbd></button>
+      <div class="tools">
+        <button class="chip" data-action="cmd" aria-label="Quick actions" style="display:none" id="cmdChip"><i class="fa-solid fa-bolt"></i></button>
+        <button class="chip" data-action="qr" aria-label="Account ID QR code"><i class="fa-solid fa-qrcode"></i><span class="tb-chip-wide" id="shortUid">Account ID</span></button>
+        <button class="chip tb-logout" data-action="logout" aria-label="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+      </div>
+    </header>
 
     <main class="panel">
       <section class="tab" data-tab="dashboard">
-        <div class="head"><h2 id="greeting">Welcome</h2><p class="muted">Sneh Elastic Threads Manufacturing Network</p></div>
-        <div class="grid3">
-          <div class="box stat"><span class="muted">Profile complete</span><strong id="pct">0%</strong><div class="meter"><i id="pctBar"></i></div></div>
-          <div class="box stat"><span class="muted">Email status</span><strong id="emailState">---</strong><button class="link" data-action="verify" id="verifyBtn">Send verification link</button></div>
-          <div class="box stat"><span class="muted">Screen lock PIN</span><strong id="pinState">Off</strong><a class="link" data-go="dashboard/settings">Manage</a></div>
+        <div class="hero-card">
+          <i class="blob"></i>
+          <div class="hero-main">
+            <span class="avatar big initials">--</span>
+            <div>
+              <h2 id="greeting">Welcome</h2>
+              <div class="co" data-bind="company">---</div>
+              <span class="pill"><i class="fa-solid fa-earth-americas"></i><span data-bind="countryName">---</span></span>
+            </div>
+          </div>
+          <div class="ring-wrap">
+            <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="rg-bg" cx="22" cy="22" r="19"/><circle class="rg" id="pctRing" cx="22" cy="22" r="19"/></svg>
+            <div><strong id="pct">0%</strong><small>Profile complete</small></div>
+          </div>
         </div>
-        <div class="box"><h3>Registered corporate details</h3>
+
+        <div class="grid3">
+          <div class="box stat" id="statEmail"><span class="ico"><i class="fa-solid fa-envelope-circle-check"></i></span><div><span class="muted">Email status</span><strong id="emailState">---</strong><button class="link" data-action="verify" id="verifyBtn">Send verification link</button></div></div>
+          <div class="box stat" id="statPin"><span class="ico"><i class="fa-solid fa-lock"></i></span><div><span class="muted">Screen lock PIN</span><strong id="pinState">Off</strong><a class="link" data-go="dashboard/settings">Manage</a></div></div>
+          <div class="box stat good"><span class="ico"><i class="fa-solid fa-globe"></i></span><div><span class="muted">Mode</span><strong data-bind="regionName"></strong></div></div>
+        </div>
+
+        <div class="box" id="todoBox" hidden>
+          <h3><i class="fa-solid fa-list-check"></i>Finish setting up</h3>
+          <ul class="todo" id="todo"></ul>
+        </div>
+
+        <h3 class="sec">Quick actions</h3>
+        <div class="qa">
+          <a data-go="dashboard/profile"><span class="ico"><i class="fa-solid fa-user-pen"></i></span>Edit Profile</a>
+          <a data-go="dashboard/business"><span class="ico"><i class="fa-solid fa-location-dot"></i></span>Business Details</a>
+          <a data-go="dashboard/invoices"><span class="ico"><i class="fa-solid fa-receipt"></i></span>Invoice Lookup</a>
+          <button data-action="vcard"><span class="ico"><i class="fa-solid fa-address-card"></i></span>Download contact card</button>
+          <button data-action="qr"><span class="ico"><i class="fa-solid fa-qrcode"></i></span>Show QR</button>
+        </div>
+
+        <div class="box"><h3><i class="fa-solid fa-building"></i>Registered corporate details</h3>
           <dl>
             <div><dt>Primary contact</dt><dd data-bind="fullName"></dd></div>
             <div><dt>Business</dt><dd data-bind="company"></dd></div>
@@ -511,12 +604,11 @@ a.app:hover{transform:translateY(-3px);border-color:var(--brand)}
             <div><dt>Mode</dt><dd data-bind="regionName"></dd></div>
             <div class="full"><dt>Address</dt><dd data-bind="address"></dd></div>
           </dl>
-          <div class="actions"><button class="btn btn-ghost" data-action="vcard"><i class="fa-solid fa-address-card"></i>Download contact card</button><button class="btn btn-ghost" data-action="qr"><i class="fa-solid fa-qrcode"></i>Show QR</button></div>
         </div>
       </section>
 
       <section class="tab" data-tab="dashboard/profile">
-        <div class="head"><h2>Edit Profile</h2><p class="muted">Update your contact and business details.</p></div>
+        <div class="head"><span class="ico"><i class="fa-solid fa-user-pen"></i></span><div><h2>Edit Profile</h2><p class="muted">Update your contact and business details.</p></div></div>
         <form id="profileForm" class="stack">
           <div class="grid2">
             <label class="field"><span>Full name</span><input class="input" name="fullName" required></label>
@@ -529,7 +621,7 @@ a.app:hover{transform:translateY(-3px);border-color:var(--brand)}
       </section>
 
       <section class="tab" data-tab="dashboard/business">
-        <div class="head"><h2>Business Details</h2><p class="muted">Tax and address details for B2B invoicing. Only the format is checked; this is not government verification.</p></div>
+        <div class="head"><span class="ico"><i class="fa-solid fa-file-invoice"></i></span><div><h2>Business Details</h2><p class="muted">Tax and address details for B2B invoicing. Only the format is checked; this is not government verification.</p></div></div>
         <form id="businessForm" class="stack">
           <div class="grid3" id="indiaFields">
             <label class="field"><span>GSTIN (optional)</span><input class="input upper" name="gstin" maxlength="15" placeholder="15 characters"></label>
@@ -578,7 +670,7 @@ a.app:hover{transform:translateY(-3px);border-color:var(--brand)}
       </section>
 
       <section class="tab" data-tab="dashboard/invoices">
-        <div class="head"><h2>Invoice Lookup</h2><p class="muted">Search invoices linked to your account.</p></div>
+        <div class="head"><span class="ico"><i class="fa-solid fa-receipt"></i></span><div><h2>Invoice Lookup</h2><p class="muted">Search invoices linked to your account.</p></div></div>
         <form id="invoiceForm" class="box row">
           <input class="input upper" name="number" placeholder="e.g. SET/2026/00125" required aria-label="Invoice number">
           <button class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
@@ -587,7 +679,7 @@ a.app:hover{transform:translateY(-3px);border-color:var(--brand)}
       </section>
 
       <section class="tab" data-tab="dashboard/settings">
-        <div class="head"><h2>Account Settings</h2><p class="muted">Password, email, screen lock and region.</p></div>
+        <div class="head"><span class="ico"><i class="fa-solid fa-gear"></i></span><div><h2>Account Settings</h2><p class="muted">Password, email, screen lock and region.</p></div></div>
         <div class="box"><h3>Sign-in credentials</h3>
           <div class="actions">
             <button class="btn btn-ghost" data-action="resetPassword"><i class="fa-solid fa-key"></i>Reset password</button>
@@ -639,7 +731,7 @@ a.app:hover{transform:translateY(-3px);border-color:var(--brand)}
       </section>
 
       <section class="tab" data-tab="dashboard/apps">
-        <div class="head"><h2>Sneh Elastic Web Apps</h2><p class="muted">Quick access across our websites.</p></div>
+        <div class="head"><span class="ico"><i class="fa-solid fa-grip"></i></span><div><h2>Sneh Elastic Web Apps</h2><p class="muted">Quick access across our websites.</p></div></div>
         <div class="apps" id="apps"></div>
       </section>
     </main>
@@ -982,7 +1074,15 @@ const HI = {
  "Enter the email address where you received the sign-in link.": "वह ईमेल पता डालें जिस पर आपको साइन-इन लिंक मिला।",
  "This sign-in link is invalid or has expired. Please request a new one.": "यह साइन-इन लिंक अमान्य है या समाप्त हो चुका है। नया लिंक माँगें।",
  "Sign-in was cancelled. Please request a new link.": "साइन-इन रद्द हो गया। नया लिंक माँगें।",
- "This account has been disabled.": "यह अकाउंट बंद कर दिया गया है।"
+ "This account has been disabled.": "यह अकाउंट बंद कर दिया गया है।",
+ "Finish setting up": "सेटअप पूरा करें",
+ "Add your full name": "अपना पूरा नाम जोड़ें",
+ "Add your company name": "अपनी कंपनी का नाम जोड़ें",
+ "Add a phone number": "फ़ोन नंबर जोड़ें",
+ "Add your company tax ID": "अपनी कंपनी का टैक्स ID जोड़ें",
+ "Add your GSTIN or PAN": "अपना GSTIN या PAN जोड़ें",
+ "Add your business address": "अपना बिज़नेस पता जोड़ें",
+ "Set a screen lock PIN (optional)": "स्क्रीन लॉक PIN सेट करें (वैकल्पिक)"
 };
 let lang = 'en';
 try { if (localStorage.getItem('lang') === 'hi') lang = 'hi'; } catch (e) {}
@@ -1335,7 +1435,7 @@ const view = () => {
 function fill() {
   const v = view();
   $$('[data-bind]').forEach(el => el.textContent = v[el.dataset.bind]);
-  $('#initials').textContent = !(profile.fullName || session.displayName) ? '--' : v.fullName.split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  $$('.initials').forEach(el => el.textContent = !(profile.fullName || session.displayName) ? '--' : v.fullName.split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase());
   $('#shortUid').textContent = session.uid.slice(0, 8) + '...';
   const h = new Date().getHours();
   $('#greeting').textContent = tr(h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + (profile.fullName ? ', ' + profile.fullName.split(' ')[0] : '');
@@ -1344,10 +1444,28 @@ function fill() {
   const checks = [profile.fullName, profile.companyName, profile.phone, profile.selectedCountry, adv.address, global ? adv.globalTaxID : (adv.gstin || adv.pan)];
   const pct = Math.round(checks.filter(Boolean).length / checks.length * 100);
   $('#pct').textContent = pct + '%';
-  $('#pctBar').style.width = pct + '%'; $('#pctBar').style.background = pct === 100 ? 'var(--ok)' : 'var(--brand)';
+  $('#pctRing').style.strokeDashoffset = 119.38 * (1 - pct / 100);
+  $('#pctRing').style.stroke = pct === 100 ? '#6ee7b7' : '#c4b5fd';
+  const todo = [
+    [profile.fullName, 'Add your full name', 'fa-user', 'dashboard/profile'],
+    [profile.companyName, 'Add your company name', 'fa-building', 'dashboard/profile'],
+    [profile.phone, 'Add a phone number', 'fa-phone', 'dashboard/profile'],
+    [global ? adv.globalTaxID : (adv.gstin || adv.pan), global ? 'Add your company tax ID' : 'Add your GSTIN or PAN', 'fa-file-invoice', 'dashboard/business'],
+    [adv.address, 'Add your business address', 'fa-location-dot', 'dashboard/business'],
+    [hasPin(), 'Set a screen lock PIN (optional)', 'fa-lock', 'dashboard/settings']
+  ].filter(t => !t[0]);
+  $('#todoBox').hidden = !todo.length;
+  $('#todo').replaceChildren(...todo.map(([, label, icon, route]) => {
+    const li = document.createElement('li'), a = document.createElement('a');
+    a.dataset.go = route; a.href = url(route);
+    a.innerHTML = '<i class="fa-solid ' + icon + '"></i><span></span><i class="fa-solid fa-chevron-right"></i>';
+    a.children[1].textContent = tr(label); li.append(a); return li;
+  }));
   $('#emailState').textContent = tr(session.emailVerified ? 'Verified' : 'Not verified');
   $('#verifyBtn').hidden = !!session.emailVerified;
+  $('#statEmail').className = 'box stat ' + (session.emailVerified ? 'good' : 'warn');
   $('#pinState').textContent = tr(hasPin() ? 'On' : 'Off');
+  $('#statPin').className = 'box stat ' + (hasPin() ? 'good' : 'warn');
   $('#removePin').hidden = $('#lockNow').hidden = !hasPin();
 
   const pf = $('#profileForm').elements;
