@@ -567,6 +567,7 @@ a.app:hover{transform:translateY(-4px);border-color:var(--brand);box-shadow:0 18
     <h1 id="ssoTitle">Sign in to another site?</h1>
     <span class="sso-site" id="ssoHost"></span>
     <p class="muted" id="ssoText" style="margin-top:.8rem"></p>
+    <div class="alert error" id="ssoAlert" hidden role="alert" style="margin:1rem 0 0"></div>
     <div class="sso-acct" id="ssoAcct"><span class="avatar initials-sso">--</span><span><b id="ssoName"></b><span id="ssoEmail"></span></span></div>
     <div class="stack" id="ssoButtons">
       <button class="btn btn-primary block" data-action="ssoYes">Yes, continue</button>
@@ -1326,8 +1327,10 @@ const HI = {
  "Yes, continue": "हाँ, जारी रखें",
  "Use a different account": "दूसरा अकाउंट इस्तेमाल करें",
  "This sign-in request cannot be used": "यह साइन-इन अनुरोध इस्तेमाल नहीं हो सकता",
- "The website that sent you here is not on our list of trusted Sneh Elastic websites, so we have not signed you in to it.": "जिस वेबसाइट ने आपको यहाँ भेजा वह हमारी भरोसेमंद Sneh Elastic वेबसाइटों की सूची में नहीं है, इसलिए हमने आपको उस पर साइन इन नहीं किया।",
- "Go to my account": "मेरे अकाउंट पर जाएँ"
+ "The website that sent you here is not a Sneh Elastic website, so we have not signed you in to it.": "जिस वेबसाइट ने आपको यहाँ भेजा वह Sneh Elastic की वेबसाइट नहीं है, इसलिए हमने आपको उस पर साइन इन नहीं किया।",
+ "Go to my account": "मेरे अकाउंट पर जाएँ",
+ "Do you want to log in to {host} with this same email?": "क्या आप इसी ईमेल से {host} पर लॉगिन करना चाहते हैं?",
+ "We could not sign you in to {host} right now. Please try again in a moment.": "हम अभी आपको {host} पर साइन इन नहीं कर पाए। कृपया थोड़ी देर में फिर कोशिश करें।"
 };
 let lang = 'en';
 try { if (localStorage.getItem('lang') === 'hi') lang = 'hi'; } catch (e) {}
@@ -1354,7 +1357,9 @@ const CONFIG = {
   // 'hash' : account.snehelastic.com/#/login   (works on any hosting)
   // 'path' : account.snehelastic.com/login     (needs a server rewrite)
   routing: 'hash',
-  // Websites that may ask people to sign in with their Sneh Elastic account. Only these addresses can receive a sign-in.
+  // Your Cloudflare Worker that turns a verified Firebase ID token into a Firebase custom token (see sso-worker.js).
+  ssoWorker: 'https://YOUR-WORKER.workers.dev',
+  // Short names for ?from=blog when no ?continue= address is given. Any https address on snehelastic.com or *.snehelastic.com is accepted.
   ssoSites: {
     blog: 'https://blog.snehelastic.com', help: 'https://help.snehelastic.com',
     ai: 'https://snehai.snehelastic.workers.dev', www: 'https://www.snehelastic.com', main: 'https://snehelastic.com'
@@ -1459,6 +1464,7 @@ function demoBackend(slot) {
     async social() { const u = make('demo@example.com'); emit(u); return u; },
     async signOut() { emit(null); },
     async signOutSlot(s) { store.set('demoUser' + s, null); },
+    demo: true,
     async idToken() { return 'demo-id-token-' + slot; },
     now: () => new Date().toISOString(),
     async sendLink() {},
@@ -1734,19 +1740,18 @@ function captureSso() {
   const site = SSO_SITE_KEYS.map(get).find(Boolean) || '';
   if (!target && site && CONFIG.ssoSites[site.toLowerCase()]) target = CONFIG.ssoSites[site.toLowerCase()];
   if (!target) return;
-  store.set('sso', JSON.stringify({ target, state: get('state') }));
-  [...SSO_KEYS, ...SSO_SITE_KEYS, 'state'].forEach(k => q.delete(k));
+  store.set('sso', JSON.stringify({ target }));
+  [...SSO_KEYS, ...SSO_SITE_KEYS].forEach(k => q.delete(k));
   history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + url('sso'));
 }
 function ssoRequest() {
   let raw; try { raw = JSON.parse(store.get('sso') || 'null'); } catch (e) { raw = null; }
   if (!raw) return null;
   try {
-    const u = new URL(raw.target), allowed = Object.values(CONFIG.ssoSites).map(x => new URL(x).origin);
-    const local = ['localhost', '127.0.0.1'].includes(location.hostname) && ['localhost', '127.0.0.1'].includes(u.hostname);
-    if (u.protocol !== 'https:' && !local) return { ok: false };
-    if (!allowed.includes(u.origin) && !local) return { ok: false };
-    return { ok: true, redirect: u.toString(), host: u.host, state: String(raw.state || '').slice(0, 200) };
+    const u = new URL(raw.target), h = u.hostname;
+    // only https addresses on snehelastic.com or any *.snehelastic.com (stops open redirects)
+    const trusted = u.protocol === 'https:' && !u.port && !u.username && !u.password && (h === 'snehelastic.com' || h.endsWith('.snehelastic.com'));
+    return trusted ? { ok: true, redirect: u.toString(), host: u.host } : { ok: false };
   } catch (e) { return { ok: false }; }
 }
 function renderSso() {
@@ -1755,13 +1760,14 @@ function renderSso() {
   if (!r.ok) {
     $('#ssoTitle').textContent = tr('This sign-in request cannot be used');
     $('#ssoHost').hidden = true; $('#ssoAcct').hidden = true; $('#ssoSwitch').hidden = true; $('#ssoFine').textContent = '';
-    text.textContent = tr('The website that sent you here is not on our list of trusted Sneh Elastic websites, so we have not signed you in to it.');
+    text.textContent = tr('The website that sent you here is not a Sneh Elastic website, so we have not signed you in to it.');
     $('#ssoButtons').innerHTML = '<button class="btn btn-primary block" data-action="ssoNo">' + tr('Go to my account') + '</button>';
     return;
   }
   $('#ssoTitle').textContent = tr('Confirm sign in');
   $('#ssoHost').hidden = false; $('#ssoHost').textContent = r.host;
-  text.textContent = tr('Do you want to log in to {host} with this account?', { host: r.host });
+  text.textContent = tr('Do you want to log in to {host} with this same email?', { host: r.host });
+  $('#ssoAlert').hidden = true;
   $('#ssoAcct').hidden = false; $('#ssoSwitch').hidden = false;
   const name = profile.fullName || session.displayName || '', email = session.email || '';
   $('#ssoName').textContent = name || email; $('#ssoEmail').textContent = name ? email : '';
@@ -2422,24 +2428,35 @@ const actions = {
     fillSettings(); toast('Sign-in method linked.', 'success');
   },
   async ssoYes() {
-    const r = ssoRequest();
+    const r = ssoRequest(), alertBox = $('#ssoAlert');
     if (!r || !r.ok) { actions.ssoNo(); return; }
-    const token = await backend.idToken();
-    const u = new URL(r.redirect), p = new URLSearchParams({ sneh_token: token });
-    if (r.state) p.set('state', r.state);
+    alertBox.hidden = true;
+    let token;
+    try {
+      const idToken = await backend.idToken();
+      if (backend.demo) token = 'demo-custom-token';
+      else {
+        if (!CONFIG.ssoWorker || /YOUR-WORKER/.test(CONFIG.ssoWorker)) throw new Error('The sign-in server address is not set in CONFIG.ssoWorker.');
+        const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
+        let res;
+        try { res = await fetch(CONFIG.ssoWorker, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ idToken }), signal: ctl.signal }); }
+        finally { clearTimeout(timer); }
+        if (!res.ok) throw new Error('Sign-in server answered ' + res.status);
+        token = (await res.json()).token;
+        if (!token) throw new Error('The sign-in server sent no token.');
+      }
+    } catch (e) {
+      console.error(e);
+      alertBox.textContent = tr('We could not sign you in to {host} right now. Please try again in a moment.', { host: r.host });
+      alertBox.hidden = false;
+      return;
+    }
     store.set('sso', null);
-    u.hash = p.toString();
+    const u = new URL(r.redirect);
+    u.searchParams.set('sneh_token', token);   // the #hash part of the address is kept
     location.replace(u.toString());
   },
-  ssoNo() {
-    const r = ssoRequest();
-    store.set('sso', null);
-    if (r && r.ok) {
-      const u = new URL(r.redirect), p = new URLSearchParams({ error: 'access_denied' });
-      if (r.state) p.set('state', r.state);
-      u.hash = p.toString(); location.replace(u.toString());
-    } else go('dashboard');
-  },
+  ssoNo() { store.set('sso', null); go('dashboard'); },
   ssoSwitch() { actions.accounts(); },
   openSheet(btn) {
     const pane = btn.dataset.pane;
