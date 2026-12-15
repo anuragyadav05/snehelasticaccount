@@ -40,14 +40,18 @@ export default {
       const { idToken } = await request.json();
       if (!idToken || typeof idToken !== 'string') return json({ error: 'missing_token' }, 400);
       const look = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=' + env.FIREBASE_API_KEY, {
-        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ idToken })
+        // The Firebase web key is usually limited to your websites. A Worker has no website address, so we send one.
+        method: 'POST', headers: { 'content-type': 'application/json', 'Referer': ALLOWED_ORIGIN + '/' }, body: JSON.stringify({ idToken })
       });
-      if (!look.ok) return json({ error: 'invalid_token' }, 401);
+      if (!look.ok) {
+        let detail = ''; try { detail = (await look.json()).error?.message || ''; } catch (e) {}
+        return json({ error: 'invalid_token', detail }, 401);
+      }
       const uid = ((await look.json()).users || [])[0]?.localId;
       if (!uid) return json({ error: 'invalid_token' }, 401);
       return json({ token: await customToken(uid, env) });
     } catch (e) {
-      return json({ error: 'server_error' }, 500);
+      return json({ error: 'server_error', detail: String(e && e.message || e).slice(0, 120) }, 500);
     }
   }
 };
