@@ -2431,23 +2431,25 @@ const actions = {
     const r = ssoRequest(), alertBox = $('#ssoAlert');
     if (!r || !r.ok) { actions.ssoNo(); return; }
     alertBox.hidden = true;
-    let token;
+    let token, why = '';
     try {
       const idToken = await backend.idToken();
       if (backend.demo) token = 'demo-custom-token';
       else {
-        if (!CONFIG.ssoWorker || /YOUR-WORKER/.test(CONFIG.ssoWorker)) throw new Error('The sign-in server address is not set in CONFIG.ssoWorker.');
+        if (!CONFIG.ssoWorker || /YOUR-WORKER/.test(CONFIG.ssoWorker)) { why = 'worker address not set in index.html'; throw new Error(why); }
         const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
         let res;
         try { res = await fetch(CONFIG.ssoWorker, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ idToken }), signal: ctl.signal }); }
+        catch (e) { why = e.name === 'AbortError' ? 'no answer from the sign-in server' : 'cannot reach the sign-in server (wrong address or blocked)'; throw e; }
         finally { clearTimeout(timer); }
-        if (!res.ok) throw new Error('Sign-in server answered ' + res.status);
-        token = (await res.json()).token;
-        if (!token) throw new Error('The sign-in server sent no token.');
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) { why = 'sign-in server error ' + res.status + (body.error ? ' ' + body.error : '') + (body.detail ? ': ' + body.detail : ''); throw new Error(why); }
+        token = body.token;
+        if (!token) { why = 'sign-in server sent no token'; throw new Error(why); }
       }
     } catch (e) {
       console.error(e);
-      alertBox.textContent = tr('We could not sign you in to {host} right now. Please try again in a moment.', { host: r.host });
+      alertBox.textContent = tr('We could not sign you in to {host} right now. Please try again in a moment.', { host: r.host }) + (why ? ' [' + why + ']' : '');
       alertBox.hidden = false;
       return;
     }
