@@ -1741,8 +1741,8 @@ function captureSso() {
   const site = SSO_SITE_KEYS.map(get).find(Boolean) || '';
   if (!target && site && CONFIG.ssoSites[site.toLowerCase()]) target = CONFIG.ssoSites[site.toLowerCase()];
   if (!target) return;
-  store.set('sso', JSON.stringify({ target }));
-  [...SSO_KEYS, ...SSO_SITE_KEYS].forEach(k => q.delete(k));
+  store.set('sso', JSON.stringify({ target, state: get('state') }));
+  [...SSO_KEYS, ...SSO_SITE_KEYS, 'state'].forEach(k => q.delete(k));
   history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + url('sso'));
 }
 // exact extra addresses that are also ours (a whole shared domain like workers.dev is never trusted)
@@ -1755,7 +1755,7 @@ function ssoRequest() {
     // only https addresses on snehelastic.com or any *.snehelastic.com (stops open redirects)
     const trusted = u.protocol === 'https:' && !u.port && !u.username && !u.password &&
       (h === 'snehelastic.com' || h.endsWith('.snehelastic.com') || SSO_EXTRA_HOSTS.includes(h));
-    return trusted ? { ok: true, redirect: u.toString(), host: u.host } : { ok: false };
+    return trusted ? { ok: true, redirect: u.toString(), host: u.host, state: String(raw.state || '').slice(0, 200) } : { ok: false };
   } catch (e) { return { ok: false }; }
 }
 function renderSso() {
@@ -2460,6 +2460,7 @@ const actions = {
     store.set('sso', null);
     const u = new URL(r.redirect);
     u.searchParams.set('sneh_token', token);   // the #hash part of the address is kept
+    if (r.state) u.searchParams.set('state', r.state);   // handed back unchanged so the other site can check it
     location.replace(u.toString());
   },
   ssoNo() { store.set('sso', null); go('dashboard'); },
