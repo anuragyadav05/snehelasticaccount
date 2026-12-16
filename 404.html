@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sneh Elastic Account</title>
+<script>
+/* GitHub Pages shows this file for any address that does not exist, e.g. /login?continue=...
+   Send the visitor to the real page: /?continue=...#/login */
+(function () {
+  var route = location.pathname.replace(/^\/+|\/+$/g, '');
+  var known = ['login', 'signup', 'terms', 'privacy', 'sso'];
+  var hash = known.indexOf(route.split('/')[0]) >= 0 || route.indexOf('dashboard') === 0 ? '#/' + route : '#/login';
+  location.replace('/' + location.search + hash);
+})();
+</script></head>
+<body style="font-family:system-ui,sans-serif;text-align:center;padding:3rem"><p>Redirecting&hellip;</p></body></html>
