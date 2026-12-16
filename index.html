@@ -1360,7 +1360,7 @@ const CONFIG = {
   routing: 'hash',
   // Your Cloudflare Worker that turns a verified Firebase ID token into a Firebase custom token (see sso-worker.js).
   ssoWorker: 'https://snehaccount.snehelastic.workers.dev',
-  // Short names for ?from=blog when no ?continue= address is given. Any https address on snehelastic.com or *.snehelastic.com is accepted.
+  // Short names for ?from=blog when no ?continue= address is given. Any https address on snehelastic.com or *.snehelastic.com is accepted, plus SSO_EXTRA_HOSTS below.
   ssoSites: {
     blog: 'https://blog.snehelastic.com', help: 'https://help.snehelastic.com',
     ai: 'https://snehai.snehelastic.workers.dev', www: 'https://www.snehelastic.com', main: 'https://snehelastic.com'
@@ -1745,13 +1745,16 @@ function captureSso() {
   [...SSO_KEYS, ...SSO_SITE_KEYS].forEach(k => q.delete(k));
   history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + url('sso'));
 }
+// exact extra addresses that are also ours (a whole shared domain like workers.dev is never trusted)
+const SSO_EXTRA_HOSTS = ['snehai.snehelastic.workers.dev'];
 function ssoRequest() {
   let raw; try { raw = JSON.parse(store.get('sso') || 'null'); } catch (e) { raw = null; }
   if (!raw) return null;
   try {
     const u = new URL(raw.target), h = u.hostname;
     // only https addresses on snehelastic.com or any *.snehelastic.com (stops open redirects)
-    const trusted = u.protocol === 'https:' && !u.port && !u.username && !u.password && (h === 'snehelastic.com' || h.endsWith('.snehelastic.com'));
+    const trusted = u.protocol === 'https:' && !u.port && !u.username && !u.password &&
+      (h === 'snehelastic.com' || h.endsWith('.snehelastic.com') || SSO_EXTRA_HOSTS.includes(h));
     return trusted ? { ok: true, redirect: u.toString(), host: u.host } : { ok: false };
   } catch (e) { return { ok: false }; }
 }
