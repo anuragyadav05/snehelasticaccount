@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#2d3192">
-<meta name="portal-build" content="2026-12-26 phone-1">
+<meta name="portal-build" content="2026-12-26 phone-2">
 <meta name="color-scheme" content="only light">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <title>Sneh Elastic Account | Sign In or Create Your Business Account</title>
@@ -234,6 +234,11 @@ nav a[aria-current="page"] i{color:var(--brand)}
 .social-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
 .social-row .btn{gap:.45rem;font-size:.9rem}
 .social-row .btn svg,.social-row .btn i{flex:none}
+@media(max-width:900px){
+  /* on phones the method is chosen on the landing screen, so the sheet shows only that one form */
+  .form-side .social-row,.form-side .divider,#panePhone .switch-line{display:none}
+  .form-side .consent{margin:.2rem 0 1.1rem}
+}
 @media(max-width:380px){.social-row{gap:.4rem}.social-row .btn{font-size:.8rem;gap:.3rem;padding:.7rem .3rem}}
 .phone-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.5rem}
 .phone-row .cc{display:flex;align-items:center;padding:0 .9rem;border:1.5px solid var(--line);border-radius:14px;background:var(--soft);font-weight:700;color:var(--ink)}
@@ -971,7 +976,7 @@ html.sso-popup #demoBar{display:none}
           <details><summary>How do I delete my account?</summary><p>Go to Account Settings and open the Danger zone. Deleting your account is permanent. Records that we must keep by law, such as invoices, may be retained.</p></details>
         </div>
         <div class="box"><h3><i class="fa-solid fa-circle-info"></i>About</h3>
-          <dl><div><dt>Portal</dt><dd>Sneh Elastic Account Portal</dd></div><div><dt>Terms version</dt><dd>2026-12-08</dd></div><div><dt>Build</dt><dd>2026-12-26 phone-1</dd></div>
+          <dl><div><dt>Portal</dt><dd>Sneh Elastic Account Portal</dd></div><div><dt>Terms version</dt><dd>2026-12-08</dd></div><div><dt>Build</dt><dd>2026-12-26 phone-2</dd></div>
           <div class="full"><dd><a class="link" data-go="terms" href="#/terms">Terms &amp; Conditions</a> &middot; <a class="link" data-go="privacy" href="#/privacy">Privacy Policy</a></dd></div></dl>
         </div>
       </section>
@@ -1526,7 +1531,7 @@ function firebaseBackend(slot) {
     async sendPhone(number, box, linking) {
       if (verifier) { try { verifier.clear(); } catch (e) {} verifier = null; }
       box.replaceChildren(); const el = document.createElement('div'); box.append(el);
-      verifier = new firebase.auth.RecaptchaVerifier(el, { size: 'invisible' });
+      verifier = new firebase.auth.RecaptchaVerifier(el, { size: 'invisible' }, app);
       try { confirmation = linking ? await auth.currentUser.linkWithPhoneNumber(number, verifier) : await auth.signInWithPhoneNumber(number, verifier); }
       catch (e) { try { verifier.clear(); } catch (x) {} verifier = null; throw e; }
     },
@@ -2086,7 +2091,7 @@ function clearAlert() { $$('[data-alert]').forEach(b => b.hidden = true); }
 function authFail(e, form) {
   console.error(e);
   if (e && (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request')) return;
-  const code = e && e.code, msg = ERRORS[code] || 'Something went wrong. Please try again.', f = form && form.elements;
+  const code = e && e.code, msg = ERRORS[code] || (tr('Something went wrong. Please try again.') + (code ? ' [' + code + ']' : (e && e.message ? ' [' + String(e.message).slice(0, 80) + ']' : ''))), f = form && form.elements;
   if (f && f.email && (code === 'auth/invalid-email' || code === 'auth/email-already-in-use')) {
     if (form.id === 'signupForm') showStep(1);
     setError(f.email, msg); f.email.focus(); return;
@@ -2161,7 +2166,7 @@ async function phoneVerify(root) {
   }
 }
 function phoneFail(e, root) {
-  const code = e && e.code, msg = ERRORS[code] || 'Something went wrong. Please try again.';
+  const code = e && e.code, msg = ERRORS[code] || (tr('Something went wrong. Please try again.') + (code ? ' [' + code + ']' : (e && e.message ? ' [' + String(e.message).slice(0, 80) + ']' : '')));
   console.error(e);
   const f2 = $('[data-phone-step="2"]', root).elements;
   if (['auth/invalid-verification-code', 'auth/missing-verification-code', 'auth/code-expired', 'auth/session-expired'].includes(code) && !$('[data-phone-step="2"]', root).hidden) { setError(f2.code, msg); f2.code.focus(); return; }
