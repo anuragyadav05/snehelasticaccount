@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#2d3192">
-<meta name="portal-build" content="2026-12-26 clean-1">
+<meta name="portal-build" content="2026-12-29 dash-1">
 <meta name="color-scheme" content="only light">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <title>Sneh Elastic Account | Sign In or Create Your Business Account</title>
@@ -406,6 +406,72 @@ a.app:hover{transform:translateY(-4px);border-color:var(--brand);box-shadow:0 18
 }
 @media(max-width:560px){.grid2,.apps,dl{grid-template-columns:minmax(0,1fr)}.qa>*{padding:.9rem}}
 
+
+/* ---------- dashboard extras ---------- */
+.nav-more{display:none}
+.sec-row{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;margin:1.4rem 0 .7rem}
+.sec-row h3{margin:0;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.9rem}
+.item{border:1px solid var(--line);border-radius:16px;padding:1rem;background:var(--card);display:flex;flex-direction:column;gap:.35rem;animation:in .35s ease backwards}
+.item.primary{border-color:var(--brand);box-shadow:0 0 0 3px rgba(45,49,146,.08)}
+.item h4{font:700 .95rem Montserrat,sans-serif;display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;overflow-wrap:anywhere}
+.item p{font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.item p i{width:16px;color:var(--brand)}
+.item .acts{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem}
+.item .acts .btn{min-height:34px;padding:.3rem .7rem;font-size:.78rem}
+.empty{grid-column:1/-1;text-align:center;padding:1.6rem 1rem;color:var(--muted);border:1px dashed var(--line);border-radius:16px;font-size:.88rem}
+.empty i{display:block;font-size:1.6rem;color:var(--brand);opacity:.6;margin-bottom:.4rem}
+.score{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.ring-sm{position:relative;width:92px;height:92px;flex:none}
+.ring-sm svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-sm .sc-bg{fill:none;stroke:var(--line);stroke-width:4.4}
+.ring-sm .sc{fill:none;stroke:var(--ok);stroke-width:4.4;stroke-linecap:round;stroke-dasharray:119.38;stroke-dashoffset:119.38;transition:stroke-dashoffset .8s,stroke .3s}
+.ring-sm strong{position:absolute;inset:0;display:grid;place-items:center;font:800 1.5rem Montserrat,sans-serif}
+.checks{list-style:none;display:grid;gap:.5rem;margin-top:1rem}
+.checks li{display:flex;align-items:center;gap:.6rem;font-size:.86rem;font-weight:600;padding:.55rem .8rem;border-radius:12px;background:var(--soft)}
+.checks li i{width:20px;text-align:center}
+.checks li.ok i{color:var(--ok)}.checks li.no i{color:#c98200}
+.checks li a{margin-left:auto;font-size:.78rem;color:var(--brand);font-weight:700}
+.feed{list-style:none}
+.feed li{display:flex;gap:.8rem;padding:.65rem 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.feed li:last-child{border:0}
+.feed .dot{width:34px;height:34px;border-radius:11px;background:var(--soft);color:var(--brand);display:grid;place-items:center;flex:none}
+.feed b{font-size:.86rem;display:block;overflow-wrap:anywhere}
+.feed small{color:var(--muted);font-size:.74rem}
+.feed li.unread .dot{background:var(--brand);color:#fff}
+.feed .none{color:var(--muted);font-size:.86rem;display:block;text-align:center;padding:1rem 0}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap}
+.chipbtn{border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:.35rem .9rem;font:600 .78rem inherit;font-family:inherit;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.chipbtn:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+.jump{margin:.6rem 0 1rem}
+.copy{border:0;background:none;color:var(--muted);cursor:pointer;padding:.15rem .4rem;border-radius:8px;margin-left:.2rem}
+.copy:hover{color:var(--brand);background:var(--soft)}
+.bell{position:relative}
+.bell .count{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:#e5484d;color:#fff;font:700 .64rem/18px system-ui,sans-serif;text-align:center;padding:0 4px}
+.form-modal,.card-modal{max-width:520px;width:100%;max-height:92vh;overflow:auto}
+.more-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.8rem 0}
+.more-list a{display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:1rem .6rem;border-radius:16px;background:var(--soft);font-size:.85rem;font-weight:700;text-align:center}
+.more-list a i{color:var(--brand);font-size:1.2rem}
+.cardsheet{text-align:center;padding:.5rem}
+.cardsheet img.lg{width:64px;height:64px;border-radius:16px;object-fit:contain}
+.cardsheet h2{margin:.5rem 0 .1rem;font-size:1.3rem}
+.cardsheet .sub{color:var(--muted);font-size:.85rem}
+.cardsheet dl{text-align:left;margin:1rem 0}
+.cardsheet .qrimg{margin:.6rem auto}
+.cardsheet .qrimg img{width:150px;height:150px}
+@media print{
+  body *{visibility:hidden!important}
+  #cardSheet,#cardSheet *{visibility:visible!important}
+  #cardSheet{position:fixed;left:0;top:0;width:100%;padding:24mm 18mm}
+}
+@media(max-width:900px){
+  nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  nav a[data-more]{display:none}
+  nav .nav-more{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;padding:.45rem 0;border-radius:15px;font-size:.54rem;min-height:48px;color:var(--muted);background:none;border:0;font-family:inherit;font-weight:600;cursor:pointer}
+  nav .nav-more i{font-size:1rem}
+  .cards{grid-template-columns:minmax(0,1fr)}
+}
+
 /* ---------- phone sign-in: clean landing + bottom sheet ---------- */
 .m-landing,.m-scrim,.sheet-close,.m-back{display:none}
 @keyframes hue{to{filter:blur(64px) hue-rotate(55deg)}}
@@ -701,12 +767,14 @@ html.sso-popup #demoBar{display:none}
     <div class="side-brand"><img data-logo alt="" width="42" height="42"><span><b>Sneh Elastic</b><small>Account portal</small></span></div>
     <nav id="nav" aria-label="Dashboard">
       <a data-go="dashboard"><i class="fa-solid fa-chart-pie"></i><span class="wide">Overview</span><span class="narrow">Home</span></a>
-      <a data-go="dashboard/profile"><i class="fa-solid fa-user-pen"></i><span class="wide">Edit Profile</span><span class="narrow">Profile</span></a>
+      <a data-go="dashboard/profile" data-more><i class="fa-solid fa-user-pen"></i><span class="wide">Edit Profile</span><span class="narrow">Profile</span></a>
       <a data-go="dashboard/business"><i class="fa-solid fa-file-invoice"></i><span class="wide">Business Details</span><span class="narrow">Business</span></a>
+      <a data-go="dashboard/team"><i class="fa-solid fa-address-book"></i><span class="wide">Addresses &amp; Team</span><span class="narrow">Team</span></a>
       <a data-go="dashboard/invoices"><i class="fa-solid fa-receipt"></i><span class="wide">Invoice Lookup</span><span class="narrow">Invoices</span></a>
-      <a data-go="dashboard/settings"><i class="fa-solid fa-gear"></i><span class="wide">Account Settings</span><span class="narrow">Settings</span></a>
-      <a data-go="dashboard/apps"><i class="fa-solid fa-grip"></i><span class="wide">Apps</span><span class="narrow">Apps</span></a>
-      <a data-go="dashboard/help"><i class="fa-solid fa-life-ring"></i><span class="wide">Help &amp; Support</span><span class="narrow">Help</span></a>
+      <a data-go="dashboard/security" data-more><i class="fa-solid fa-shield-halved"></i><span class="wide">Security &amp; Activity</span><span class="narrow">Security</span></a>
+      <a data-go="dashboard/settings" data-more><i class="fa-solid fa-gear"></i><span class="wide">Account Settings</span><span class="narrow">Settings</span></a>
+      <a data-go="dashboard/apps" data-more><i class="fa-solid fa-grip"></i><span class="wide">Apps</span><span class="narrow">Apps</span></a>
+      <button type="button" class="nav-more" data-action="more" aria-label="More"><i class="fa-solid fa-ellipsis"></i><span>More</span></button>
     </nav>
     <div class="side-acct">
       <div class="acct-row" id="acctRow" aria-label="Accounts"></div>
@@ -724,6 +792,7 @@ html.sso-popup #demoBar{display:none}
       <button class="search" data-action="cmd" title="Ctrl / Cmd + K"><i class="fa-solid fa-magnifying-glass"></i><span>Quick actions</span><kbd>Ctrl K</kbd></button>
       <div class="tools">
         <button class="chip" data-action="cmd" aria-label="Quick actions" style="display:none" id="cmdChip"><i class="fa-solid fa-bolt"></i></button>
+        <button class="chip bell" data-action="notices" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span class="count" id="bellCount" hidden>0</span></button>
         <button class="chip" data-action="qr" aria-label="Account ID QR code"><i class="fa-solid fa-qrcode"></i><span class="tb-chip-wide" id="shortUid">Account ID</span></button>
         <button class="chip tb-acct" data-action="accounts" id="acctBtn" aria-label="Accounts"><span class="avatar initials">--</span></button>
         <button class="chip tb-logout" data-action="logout" aria-label="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
@@ -751,7 +820,7 @@ html.sso-popup #demoBar{display:none}
         <div class="grid3">
           <div class="box stat" id="statEmail"><span class="ico"><i class="fa-solid fa-envelope-circle-check"></i></span><div><span class="muted">Email status</span><strong id="emailState">---</strong><button class="link" data-action="verify" id="verifyBtn">Send verification link</button></div></div>
           <div class="box stat" id="statPin"><span class="ico"><i class="fa-solid fa-lock"></i></span><div><span class="muted">Screen lock PIN</span><strong id="pinState">Off</strong><a class="link" data-go="dashboard/settings">Manage</a></div></div>
-          <div class="box stat good"><span class="ico"><i class="fa-solid fa-globe"></i></span><div><span class="muted">Mode</span><strong data-bind="regionName"></strong></div></div>
+          <a class="box stat" id="statScore" data-go="dashboard/security"><span class="ico"><i class="fa-solid fa-shield-halved"></i></span><div><span class="muted">Security score</span><strong id="scoreText">---</strong><span class="link">View details</span></div></a>
         </div>
 
         <div class="box" id="todoBox" hidden>
@@ -766,17 +835,26 @@ html.sso-popup #demoBar{display:none}
           <a data-go="dashboard/invoices"><span class="ico"><i class="fa-solid fa-receipt"></i></span>Invoice Lookup</a>
           <button data-action="vcard"><span class="ico"><i class="fa-solid fa-address-card"></i></span>Download contact card</button>
           <button data-action="qr"><span class="ico"><i class="fa-solid fa-qrcode"></i></span>Show QR</button>
+          <a data-go="dashboard/team"><span class="ico"><i class="fa-solid fa-address-book"></i></span>Addresses &amp; Team</a>
+          <button data-action="card"><span class="ico"><i class="fa-solid fa-id-badge"></i></span>Business card</button>
+          <button data-action="exportData"><span class="ico"><i class="fa-solid fa-download"></i></span>Download my data</button>
         </div>
 
-        <div class="box"><h3><i class="fa-solid fa-building"></i>Registered corporate details</h3>
+        <div class="box"><h3><i class="fa-solid fa-clock-rotate-left"></i>Recent activity</h3>
+          <ul class="feed" id="actMini"></ul>
+          <a class="link" data-go="dashboard/security">View all activity</a>
+        </div>
+
+        <div class="box"><h3><i class="fa-solid fa-building"></i>Registered corporate details <button type="button" class="link" data-action="copyAll" style="float:right;font-size:.78rem"><i class="fa-regular fa-copy"></i> Copy all</button></h3>
           <dl>
-            <div><dt>Primary contact</dt><dd data-bind="fullName"></dd></div>
-            <div><dt>Business</dt><dd data-bind="company"></dd></div>
-            <div><dt>Email</dt><dd data-bind="email"></dd></div>
-            <div><dt>Phone</dt><dd data-bind="fullPhone"></dd></div>
+            <div><dt>Primary contact</dt><dd><span data-bind="fullName"></span><button type="button" class="copy" data-action="copyVal" data-key="fullName" aria-label="Copy"><i class="fa-regular fa-copy"></i></button></dd></div>
+            <div><dt>Business</dt><dd><span data-bind="company"></span><button type="button" class="copy" data-action="copyVal" data-key="company" aria-label="Copy"><i class="fa-regular fa-copy"></i></button></dd></div>
+            <div><dt>Email</dt><dd><span data-bind="email"></span><button type="button" class="copy" data-action="copyVal" data-key="email" aria-label="Copy"><i class="fa-regular fa-copy"></i></button></dd></div>
+            <div><dt>Phone</dt><dd><span data-bind="fullPhone"></span><button type="button" class="copy" data-action="copyVal" data-key="fullPhone" aria-label="Copy"><i class="fa-regular fa-copy"></i></button></dd></div>
             <div><dt>Country</dt><dd data-bind="countryName"></dd></div>
             <div><dt>Mode</dt><dd data-bind="regionName"></dd></div>
-            <div class="full"><dt>Address</dt><dd data-bind="address"></dd></div>
+            <div><dt>Tax ID</dt><dd><span data-bind="taxId"></span><button type="button" class="copy" data-action="copyVal" data-key="taxId" aria-label="Copy"><i class="fa-regular fa-copy"></i></button></dd></div>
+            <div class="full"><dt>Address</dt><dd><span data-bind="address"></span><button type="button" class="copy" data-action="copyVal" data-key="address" aria-label="Copy"><i class="fa-regular fa-copy"></i></button></dd></div>
           </dl>
         </div>
       </section>
@@ -801,6 +879,9 @@ html.sso-popup #demoBar{display:none}
             <label class="field"><span>GSTIN (optional)</span><input class="input upper" name="gstin" maxlength="15" placeholder="15 characters"></label>
             <label class="field"><span>CIN (optional)</span><input class="input upper" name="cin" maxlength="21" placeholder="21 characters"></label>
             <label class="field"><span>PAN (optional)</span><input class="input upper" name="pan" maxlength="10" placeholder="10 characters"></label>
+            <label class="field"><span>TAN (optional)</span><input class="input upper" name="tan" maxlength="10" placeholder="10 characters"></label>
+            <label class="field"><span>IEC, import-export code (optional)</span><input class="input upper" name="iec" maxlength="10" placeholder="10 characters"></label>
+            <label class="field"><span>Udyam / MSME no. (optional)</span><input class="input upper" name="udyam" maxlength="19" placeholder="UDYAM-XX-00-0000000"></label>
           </div>
           <label class="field" id="globalFields"><span>Company registration / Tax ID</span><input class="input upper" name="globalTaxID" maxlength="40"></label>
           <div class="box">
@@ -849,18 +930,55 @@ html.sso-popup #demoBar{display:none}
           <input class="input upper" name="number" placeholder="e.g. SET/2026/00125" required aria-label="Invoice number">
           <button class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
         </form>
+        <div class="box" id="recentBox" hidden><div class="sec-row" style="margin:0 0 .5rem"><h3 style="margin:0"><i class="fa-solid fa-clock-rotate-left"></i>Recent searches</h3><button type="button" class="link" data-action="clearRecent">Clear</button></div><div class="chips" id="recentInv"></div></div>
         <div id="invoiceResult" class="box" hidden aria-live="polite"></div>
+      </section>
+
+      <section class="tab" data-tab="dashboard/team">
+        <div class="head"><span class="ico"><i class="fa-solid fa-address-book"></i></span><div><h2>Addresses &amp; Team</h2><p class="muted">The people and places we should know about: several contacts and delivery addresses.</p></div></div>
+        <div class="sec-row"><h3><i class="fa-solid fa-users"></i>Team contacts <small class="muted" id="contactCount"></small></h3><div class="actions" style="margin:0"><button class="btn btn-ghost" data-action="exportContacts"><i class="fa-solid fa-file-csv"></i>Export CSV</button><button class="btn btn-primary" data-action="addContact"><i class="fa-solid fa-user-plus"></i>Add contact</button></div></div>
+        <div class="cards" id="contactList"></div>
+        <div class="sec-row"><h3><i class="fa-solid fa-location-dot"></i>Delivery &amp; other addresses <small class="muted" id="addressCount"></small></h3><button class="btn btn-primary" data-action="addAddress"><i class="fa-solid fa-plus"></i>Add address</button></div>
+        <p class="muted" style="margin:-.2rem 0 .8rem">Your main address is in Business Details. Add warehouses, branches or delivery points here.</p>
+        <div class="cards" id="addressList"></div>
+      </section>
+
+      <section class="tab" data-tab="dashboard/security">
+        <div class="head"><span class="ico"><i class="fa-solid fa-shield-halved"></i></span><div><h2>Security &amp; Activity</h2><p class="muted">How well your account is protected, and what happened on it.</p></div></div>
+        <div class="box">
+          <div class="score">
+            <div class="ring-sm"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="sc-bg" cx="22" cy="22" r="19"/><circle class="sc" id="scoreRing" cx="22" cy="22" r="19"/></svg><strong id="scoreNum">0</strong></div>
+            <div><h3 style="margin:0" id="scoreLabel">---</h3><p class="muted" id="scoreHint"></p></div>
+          </div>
+          <ul class="checks" id="secChecks"></ul>
+        </div>
+        <div class="grid2">
+          <div class="box"><h3><i class="fa-solid fa-laptop"></i>This device</h3>
+            <dl id="deviceInfo"></dl>
+            <div class="actions"><button class="btn btn-ghost" data-action="lockNow" id="lockNow2"><i class="fa-solid fa-lock"></i>Lock now</button><button class="btn btn-ghost" data-go="dashboard/settings"><i class="fa-solid fa-gear"></i>Security settings</button></div>
+          </div>
+          <div class="box"><h3><i class="fa-solid fa-arrow-up-right-from-square"></i>Sites you signed in to</h3>
+            <p class="muted">Sites where you used &ldquo;Login with Sneh Account&rdquo; on this device.</p>
+            <ul class="rows" id="ssoSites"></ul>
+          </div>
+        </div>
+        <div class="box">
+          <div class="sec-row" style="margin:0 0 .4rem"><h3 style="margin:0"><i class="fa-solid fa-clock-rotate-left"></i>Activity on this device</h3><div class="actions" style="margin:0"><button class="btn btn-ghost" data-action="exportActivity"><i class="fa-solid fa-file-csv"></i>Export CSV</button><button class="btn btn-ghost" data-action="clearActivity"><i class="fa-solid fa-broom"></i>Clear</button></div></div>
+          <p class="muted">Kept only in this browser. Other devices have their own list.</p>
+          <ul class="feed" id="actFull"></ul>
+        </div>
       </section>
 
       <section class="tab" data-tab="dashboard/settings">
         <div class="head"><span class="ico"><i class="fa-solid fa-gear"></i></span><div><h2>Account Settings</h2><p class="muted">Password, email, screen lock and region.</p></div></div>
-        <div class="box"><h3>Sign-in credentials</h3>
+        <div class="chips jump" aria-label="Jump to"><button type="button" class="chipbtn" data-jump="sec-signin">Sign-in</button><button type="button" class="chipbtn" data-jump="sec-pin">Screen lock</button><button type="button" class="chipbtn" data-jump="sec-prefs">Preferences</button><button type="button" class="chipbtn" data-jump="sec-display">Display</button><button type="button" class="chipbtn" data-jump="sec-about">About</button><button type="button" class="chipbtn" data-jump="sec-danger">Danger zone</button></div>
+        <div class="box" id="sec-signin"><h3>Sign-in credentials</h3>
           <div class="actions">
             <button class="btn btn-ghost" data-action="resetPassword"><i class="fa-solid fa-key"></i>Reset password</button>
             <button class="btn btn-ghost" data-action="changeEmail"><i class="fa-solid fa-envelope"></i>Change email</button>
           </div>
         </div>
-        <div class="box"><h3><i class="fa-solid fa-lock"></i> 4-digit screen lock PIN</h3>
+        <div class="box" id="sec-pin"><h3><i class="fa-solid fa-lock"></i> 4-digit screen lock PIN</h3>
           <p class="muted">Your PIN is asked in a new browser session and after the inactivity time set below. This is a screen lock, not true 2-Step Verification.</p>
           <form id="pinForm" class="stack" style="margin-top:.8rem">
             <div class="grid2">
@@ -881,7 +999,7 @@ html.sso-popup #demoBar{display:none}
           <label class="switch"><span><b>Keep me signed in on this device</b><small>Turn this off on a shared computer.</small></span><input type="checkbox" id="persist"></label>
           <label class="field"><span>Lock the screen after inactivity (needs a PIN)</span><select class="input" id="lockAfter"><option value="1">1 minute</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="30">30 minutes</option></select></label>
         </div>
-        <div class="box"><h3>Communication preferences</h3>
+        <div class="box" id="sec-prefs"><h3>Communication preferences</h3>
           <p class="muted">These choices are saved to your profile. They do not send or stop messages automatically.</p>
           <label class="field" style="margin-top:.7rem"><span>Preferred contact method</span><select class="input" data-pref="contact"><option value="email">Email</option><option value="phone">Phone call</option><option value="whatsapp">WhatsApp</option></select></label>
           <label class="switch"><span><b>Order and invoice updates</b></span><input type="checkbox" data-pref="orderUpdates"></label>
@@ -895,9 +1013,10 @@ html.sso-popup #demoBar{display:none}
           <p class="muted">Sign in to more than one account and switch between them.</p>
           <div class="actions"><button class="btn btn-ghost" data-action="accounts"><i class="fa-solid fa-user-group"></i>Manage accounts</button><button class="btn btn-ghost" data-action="addAccount"><i class="fa-solid fa-plus"></i>Add another account</button></div>
         </div>
-        <div class="box"><h3><i class="fa-solid fa-universal-access"></i>Appearance and accessibility</h3>
+        <div class="box" id="sec-display"><h3><i class="fa-solid fa-universal-access"></i>Appearance and accessibility</h3>
           <label class="field"><span>Text size</span><select class="input" id="textSize"><option value="100">Normal</option><option value="112">Large</option><option value="125">Extra large</option></select></label>
           <label class="switch"><span><b>Compact layout</b><small>Tighter spacing to fit more on screen. Saved on this device.</small></span><input type="checkbox" id="compact"></label>
+          <div class="actions"><button class="btn btn-ghost" data-action="resetDisplay"><i class="fa-solid fa-rotate-left"></i>Reset display settings</button></div>
         </div>
         <div class="box"><h3><i class="fa-solid fa-eye-slash"></i>Privacy on screen</h3>
           <label class="switch"><span><b>Hide my email and phone</b><small>Partly hides them on the overview. Saved on this device.</small></span><input type="checkbox" id="maskData"></label>
@@ -914,7 +1033,12 @@ html.sso-popup #demoBar{display:none}
           <p class="muted">Choose the language of this portal.</p>
           <select class="input" id="language" aria-label="Language" style="margin-top:.6rem"><option value="en">English</option><option value="hi" lang="hi">हिंदी (Hindi)</option></select>
         </div>
-        <div class="box"><h3 style="color:var(--danger)">Danger zone</h3>
+        <div class="box" id="sec-about"><h3><i class="fa-solid fa-circle-info"></i>About and shortcuts</h3>
+          <dl><div><dt>Portal</dt><dd>Sneh Elastic Account Portal</dd></div><div><dt>Terms version</dt><dd>2026-12-08</dd></div><div><dt>Build</dt><dd>2026-12-29 dash-1</dd></div>
+          <div class="full"><dd><a class="link" data-go="terms" href="#/terms">Terms &amp; Conditions</a> &middot; <a class="link" data-go="privacy" href="#/privacy">Privacy Policy</a></dd></div></dl>
+          <ul class="rows"><li><span>Open quick actions</span><kbd>Ctrl / &#8984; K</kbd></li><li><span>Close a window</span><kbd>Esc</kbd></li></ul>
+        </div>
+        <div class="box" id="sec-danger"><h3 style="color:var(--danger)">Danger zone</h3>
           <p class="muted">Your account and profile data will be permanently deleted.</p>
           <div class="actions"><button class="btn btn-danger" data-action="deleteAccount"><i class="fa-solid fa-trash"></i>Delete account</button></div>
         </div>
@@ -925,26 +1049,6 @@ html.sso-popup #demoBar{display:none}
         <div class="apps" id="apps"></div>
       </section>
 
-      <section class="tab" data-tab="dashboard/help">
-        <div class="head"><span class="ico"><i class="fa-solid fa-life-ring"></i></span><div><h2>Help &amp; Support</h2><p class="muted">Answers to common questions, and how to reach us.</p></div></div>
-        <div class="grid2">
-          <a class="box linkbox" href="https://help.snehelastic.com" target="_blank" rel="noopener"><h3><i class="fa-solid fa-headset"></i>Visit the help desk</h3><p class="muted">Ask a question or raise a request with our team.</p></a>
-          <div class="box"><h3><i class="fa-solid fa-keyboard"></i>Keyboard shortcuts</h3>
-            <ul class="rows"><li><span>Open quick actions</span><kbd>Ctrl / &#8984; K</kbd></li><li><span>Close a window</span><kbd>Esc</kbd></li></ul></div>
-        </div>
-        <div class="box faq" data-en><h3><i class="fa-solid fa-circle-question"></i>Frequently asked questions</h3>
-          <details><summary>How do I add another account?</summary><p>Use the + button next to your profile at the bottom of the menu (on a phone, tap your avatar at the top and choose Add another account). Sign in with the other account and switch between them any time. Up to 5 accounts can stay signed in on one device.</p></details>
-          <details><summary>I forgot my password.</summary><p>On the sign-in page, type your email and choose &ldquo;Forgot your password?&rdquo;. We will email you a reset link. You can also choose &ldquo;Email me a sign-in link&rdquo; to sign in without a password.</p></details>
-          <details><summary>What is the screen lock PIN?</summary><p>A 4-digit PIN that hides your dashboard on this device after you have been away, or when you open the portal in a new browser session. It is a screen lock, not 2-Step Verification. You can set it up in Account Settings. If you are locked out, contact the help desk.</p></details>
-          <details><summary>How is my business address used?</summary><p>It is used for invoicing and for contacting or delivering to your business. You can add a map pin so that our team can find the exact location.</p></details>
-          <details><summary>I cannot find my invoice.</summary><p>Enter the invoice number exactly as printed, for example SET/2026/00125. Only invoices linked to your account are shown. If it is still missing, contact the help desk with the invoice number.</p></details>
-          <details><summary>How do I delete my account?</summary><p>Go to Account Settings and open the Danger zone. Deleting your account is permanent. Records that we must keep by law, such as invoices, may be retained.</p></details>
-        </div>
-        <div class="box"><h3><i class="fa-solid fa-circle-info"></i>About</h3>
-          <dl><div><dt>Portal</dt><dd>Sneh Elastic Account Portal</dd></div><div><dt>Terms version</dt><dd>2026-12-08</dd></div><div><dt>Build</dt><dd>2026-12-26 clean-1</dd></div>
-          <div class="full"><dd><a class="link" data-go="terms" href="#/terms">Terms &amp; Conditions</a> &middot; <a class="link" data-go="privacy" href="#/privacy">Privacy Policy</a></dd></div></dl>
-        </div>
-      </section>
     </main>
   </div>
 </div>
@@ -963,6 +1067,63 @@ html.sso-popup #demoBar{display:none}
   <div class="modal"><h3>Account ID</h3><div id="qrBox"></div><p class="uid" id="fullUid"></p>
     <div class="actions" style="justify-content:center"><button class="btn btn-primary" data-action="copyUid"><i class="fa-solid fa-copy"></i>Copy</button><button class="btn btn-ghost" data-action="close">Close</button></div>
   </div>
+</div>
+
+<div class="overlay" id="contactModal" hidden role="dialog" aria-modal="true" aria-label="Team contact">
+  <form class="modal form-modal" id="contactForm" novalidate>
+    <h3 id="contactTitle">Add contact</h3>
+    <div class="stack">
+      <label class="field"><span>Full name *</span><input class="input" name="name" maxlength="80" autocomplete="off"></label>
+      <div class="grid2">
+        <label class="field"><span>Role</span><select class="input" name="role"><option value="Owner">Owner</option><option value="Purchase">Purchase</option><option value="Accounts">Accounts</option><option value="Dispatch">Dispatch</option><option value="Quality">Quality</option><option value="Other">Other</option></select></label>
+        <label class="field"><span>Phone (optional)</span><input class="input" name="phone" type="tel" maxlength="20" inputmode="tel" autocomplete="off"></label>
+      </div>
+      <label class="field"><span>Email (optional)</span><input class="input" name="email" type="email" maxlength="120" autocomplete="off"></label>
+      <label class="switch"><span><b>Primary contact</b><small>The first person we should reach.</small></span><input type="checkbox" name="primary"></label>
+      <button class="btn btn-primary block">Save contact</button>
+      <button type="button" class="link" data-action="close">Cancel</button>
+    </div>
+  </form>
+</div>
+
+<div class="overlay" id="addressModal" hidden role="dialog" aria-modal="true" aria-label="Address">
+  <form class="modal form-modal" id="addressForm" novalidate>
+    <h3 id="addressTitle">Add address</h3>
+    <div class="stack">
+      <div class="grid2">
+        <label class="field"><span>Name of this place *</span><input class="input" name="label" maxlength="60" placeholder="e.g. Surat warehouse" autocomplete="off"></label>
+        <label class="field"><span>Type</span><select class="input" name="type"><option value="Factory">Factory</option><option value="Office">Office</option><option value="Warehouse">Warehouse</option><option value="Billing">Billing</option><option value="Delivery">Delivery</option><option value="Other">Other</option></select></label>
+      </div>
+      <label class="field"><span>Address line 1 *</span><input class="input" name="line1" maxlength="120" autocomplete="off"></label>
+      <label class="field"><span>Address line 2 (optional)</span><input class="input" name="line2" maxlength="120" autocomplete="off"></label>
+      <div class="grid2">
+        <label class="field"><span>City *</span><input class="input" name="city" maxlength="60" autocomplete="off"></label>
+        <label class="field"><span>State / province *</span><input class="input" name="state" maxlength="60" list="states" autocomplete="off"></label>
+        <label class="field"><span>PIN / postal code *</span><input class="input" name="pincode" maxlength="12" autocomplete="off"></label>
+        <label class="field"><span>Country</span><input class="input" name="country" maxlength="60" autocomplete="off"></label>
+      </div>
+      <label class="switch"><span><b>Default delivery address</b></span><input type="checkbox" name="primary"></label>
+      <button class="btn btn-primary block">Save address</button>
+      <button type="button" class="link" data-action="close">Cancel</button>
+    </div>
+  </form>
+</div>
+
+<div class="overlay" id="cardModal" hidden role="dialog" aria-modal="true" aria-label="Business card">
+  <div class="modal card-modal">
+    <div id="cardSheet"></div>
+    <div class="actions" style="justify-content:center;margin-top:1rem"><button class="btn btn-primary" data-action="printCard"><i class="fa-solid fa-print"></i>Print or save as PDF</button><button class="btn btn-ghost" data-action="copyAll"><i class="fa-regular fa-copy"></i>Copy details</button><button class="btn btn-ghost" data-action="close">Close</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="notifModal" hidden role="dialog" aria-modal="true" aria-label="Notifications">
+  <div class="modal"><h3><i class="fa-regular fa-bell"></i> Notifications</h3>
+    <ul class="feed notif" id="notifList"></ul>
+    <button class="link" data-action="close">Close (Esc)</button></div>
+</div>
+
+<div class="overlay" id="moreModal" hidden role="dialog" aria-modal="true" aria-label="More">
+  <div class="modal"><h3>More</h3><ul class="more-list" id="moreList"></ul><button class="link" data-action="close">Close (Esc)</button></div>
 </div>
 
 <div class="overlay" id="acctModal" hidden role="dialog" aria-modal="true" aria-label="Accounts">
@@ -1360,6 +1521,7 @@ const HI = {
  "Do you want to log in to {host} with this same email?": "क्या आप इसी ईमेल से {host} पर लॉगिन करना चाहते हैं?",
  "We could not sign you in to {host} right now. Please try again in a moment.": "हम अभी आपको {host} पर साइन इन नहीं कर पाए। कृपया थोड़ी देर में फिर कोशिश करें।"
 };
+Object.assign(HI, {"Addresses & Team": "पते और टीम", "Security & Activity": "सुरक्षा और गतिविधि", "More": "और", "Security score": "सुरक्षा स्कोर", "View details": "विवरण देखें", "Recent activity": "हाल की गतिविधि", "View all activity": "सारी गतिविधि देखें", "Business card": "बिज़नेस कार्ड", "Download my data": "मेरा डेटा डाउनलोड करें", "Copy all": "सब कॉपी करें", "Primary contact": "मुख्य संपर्क", "Business": "बिज़नेस", "Tax ID": "टैक्स आईडी", "Recent searches": "हाल की खोजें", "Clear": "साफ़ करें", "The people and places we should know about: several contacts and delivery addresses.": "वे लोग और जगहें जिनके बारे में हमें पता होना चाहिए: कई संपर्क और डिलीवरी पते।", "Team contacts": "टीम संपर्क", "Add contact": "संपर्क जोड़ें", "Edit contact": "संपर्क बदलें", "Export CSV": "CSV एक्सपोर्ट", "Delivery & other addresses": "डिलीवरी और अन्य पते", "Add address": "पता जोड़ें", "Edit address": "पता बदलें", "Your main address is in Business Details. Add warehouses, branches or delivery points here.": "आपका मुख्य पता बिज़नेस डिटेल्स में है। यहाँ गोदाम, शाखाएँ या डिलीवरी पॉइंट जोड़ें।", "How well your account is protected, and what happened on it.": "आपका अकाउंट कितना सुरक्षित है, और उस पर क्या हुआ।", "This device": "यह डिवाइस", "Lock now": "अभी लॉक करें", "Security settings": "सुरक्षा सेटिंग", "Sites you signed in to": "जिन साइटों पर आपने साइन इन किया", "Activity on this device": "इस डिवाइस की गतिविधि", "Kept only in this browser. Other devices have their own list.": "सिर्फ़ इस ब्राउज़र में रखी जाती है। दूसरे डिवाइस की अपनी सूची होती है।", "Well protected": "अच्छी तरह सुरक्षित", "Could be stronger": "और मज़बूत हो सकता है", "Needs attention": "ध्यान चाहिए", "Everything is in place.": "सब कुछ ठीक है।", "Finish the steps below to raise your score.": "स्कोर बढ़ाने के लिए नीचे के कदम पूरे करें।", "Email is verified": "ईमेल वेरिफ़ाई है", "Verify your email": "अपना ईमेल वेरिफ़ाई करें", "Screen lock PIN is on": "स्क्रीन लॉक PIN चालू है", "Turn on a screen lock PIN": "स्क्रीन लॉक PIN चालू करें", "A second sign-in method is linked": "दूसरा साइन-इन तरीका जुड़ा है", "Link Google or Apple as a backup": "बैकअप के लिए Google या Apple जोड़ें", "Auto lock time is chosen": "ऑटो लॉक समय चुना है", "Choose when the screen locks": "स्क्रीन कब लॉक हो यह चुनें", "A phone number is on file": "फ़ोन नंबर दर्ज है", "Add a phone number": "फ़ोन नंबर जोड़ें", "Fix": "ठीक करें", "Send link": "लिंक भेजें", "Open": "खोलें", "Primary": "मुख्य", "Default": "डिफ़ॉल्ट", "Make primary": "मुख्य बनाएँ", "Set default": "डिफ़ॉल्ट बनाएँ", "Edit": "बदलें", "Copy": "कॉपी", "Map": "मैप", "Delete": "हटाएँ", "Remove": "हटाएँ", "No activity yet.": "अभी कोई गतिविधि नहीं।", "No sites yet.": "अभी कोई साइट नहीं।", "Last signed in {when}": "आखिरी साइन इन {when}", "Browser": "ब्राउज़र", "System": "सिस्टम", "Time zone": "टाइम ज़ोन", "Language": "भाषा", "Stay signed in": "साइन इन रहें", "Screen lock": "स्क्रीन लॉक", "Last sign-in": "आखिरी साइन-इन", "Signed in on this device": "इस डिवाइस पर साइन इन किया", "Profile updated": "प्रोफ़ाइल अपडेट हुई", "Business details updated": "बिज़नेस डिटेल्स अपडेट हुईं", "Screen lock PIN turned on": "स्क्रीन लॉक PIN चालू हुआ", "Screen lock turned off": "स्क्रीन लॉक बंद हुआ", "Region changed": "क्षेत्र बदला", "Signed in to {site}": "{site} पर साइन इन किया", "Sign-in method linked": "साइन-इन तरीका जोड़ा गया", "Account data downloaded": "अकाउंट डेटा डाउनलोड हुआ", "Team contact added": "टीम संपर्क जोड़ा गया", "Team contact updated": "टीम संपर्क अपडेट हुआ", "Team contact deleted": "टीम संपर्क हटाया गया", "Address added": "पता जोड़ा गया", "Address updated": "पता अपडेट हुआ", "Address deleted": "पता हटाया गया", "Team contacts exported": "टीम संपर्क एक्सपोर्ट हुए", "Notifications": "सूचनाएँ", "You are all caught up.": "सब कुछ देख लिया गया है।", "Verify your email address": "अपना ईमेल पता वेरिफ़ाई करें", "Add your company tax ID": "कंपनी की टैक्स आईडी जोड़ें", "Add your business address": "बिज़नेस का पता जोड़ें", "Add a team contact so we know who to reach": "टीम संपर्क जोड़ें ताकि हमें पता हो किससे बात करनी है", "Link a second sign-in method as a backup": "बैकअप के लिए दूसरा साइन-इन तरीका जोड़ें", "Delete this contact?": "यह संपर्क हटाएँ?", "Delete this address?": "यह पता हटाएँ?", "Clear the activity list on this device?": "इस डिवाइस की गतिविधि सूची साफ़ करें?", "Contact added.": "संपर्क जोड़ा गया।", "Contact updated.": "संपर्क अपडेट हुआ।", "Contact deleted.": "संपर्क हटाया गया।", "Primary contact changed.": "मुख्य संपर्क बदला।", "Address added.": "पता जोड़ा गया।", "Address updated.": "पता अपडेट हुआ।", "Address deleted.": "पता हटाया गया।", "Default address changed.": "डिफ़ॉल्ट पता बदला।", "Address copied.": "पता कॉपी हुआ।", "Details copied.": "विवरण कॉपी हुआ।", "Copied.": "कॉपी हो गया।", "Activity cleared.": "गतिविधि साफ़ हुई।", "Display settings were reset.": "डिस्प्ले सेटिंग रीसेट हुईं।", "Nothing to copy yet.": "अभी कॉपी करने को कुछ नहीं।", "There are no contacts to export.": "एक्सपोर्ट के लिए कोई संपर्क नहीं।", "Please enter a name.": "कृपया नाम लिखें।", "Please enter a valid email address.": "कृपया सही ईमेल पता लिखें।", "Please enter a valid phone number.": "कृपया सही फ़ोन नंबर लिखें।", "You can add up to 10 contacts.": "आप अधिकतम 10 संपर्क जोड़ सकते हैं।", "You can add up to 10 addresses.": "आप अधिकतम 10 पते जोड़ सकते हैं।", "Please complete the name, address line 1, city, state and PIN code.": "कृपया नाम, पता लाइन 1, शहर, राज्य और पिन कोड भरें।", "No team contacts yet. Add the people who place orders, handle accounts or receive deliveries.": "अभी कोई टीम संपर्क नहीं। ऑर्डर देने, हिसाब देखने या डिलीवरी लेने वाले लोगों को जोड़ें।", "No extra addresses yet. Add a warehouse, branch or delivery point.": "अभी कोई अतिरिक्त पता नहीं। गोदाम, शाखा या डिलीवरी पॉइंट जोड़ें।", "Full name *": "पूरा नाम *", "Role": "भूमिका", "Phone (optional)": "फ़ोन (वैकल्पिक)", "Email (optional)": "ईमेल (वैकल्पिक)", "Save contact": "संपर्क सेव करें", "Save address": "पता सेव करें", "Cancel": "रद्द करें", "Print or save as PDF": "प्रिंट या PDF सेव करें", "Copy details": "विवरण कॉपी करें", "Close": "बंद करें", "Business profile": "बिज़नेस प्रोफ़ाइल", "Scan to save contact": "संपर्क सेव करने के लिए स्कैन करें", "Reset display settings": "डिस्प्ले सेटिंग रीसेट करें", "About and shortcuts": "जानकारी और शॉर्टकट", "Add a team contact": "टीम संपर्क जोड़ें", "Add an address": "पता जोड़ें", "Contact": "संपर्क", "Tan": "TAN"});
 let lang = 'en';
 try { if (localStorage.getItem('lang') === 'hi') lang = 'hi'; } catch (e) {}
 function tr(text, vars) {
@@ -1692,7 +1854,7 @@ function renderAccounts() {
 const TITLES = {
   'login': 'Sign In', 'signup': 'Create Account', 'terms': 'Terms & Conditions', 'privacy': 'Privacy Policy', 'sso': 'Sign in to another site',
   'dashboard': 'Dashboard', 'dashboard/profile': 'Edit Profile', 'dashboard/business': 'Business Details',
-  'dashboard/invoices': 'Invoice Lookup', 'dashboard/settings': 'Account Settings', 'dashboard/apps': 'Apps', 'dashboard/help': 'Help & Support'
+  'dashboard/invoices': 'Invoice Lookup', 'dashboard/settings': 'Account Settings', 'dashboard/apps': 'Apps', 'dashboard/team': 'Addresses & Team', 'dashboard/security': 'Security & Activity'
 };
 const LEGAL = ['terms', 'privacy'];
 const pathMode = CONFIG.routing === 'path' && location.protocol !== 'file:';
@@ -1850,6 +2012,7 @@ async function loadSession(user) {
     if (!await rememberAccount(user)) return;
     if (id !== loadId) return;
     ready = true; fill(); render(); scrollTo(0, 0);
+    if (!store.get('actLogged:' + user.uid)) { store.set('actLogged:' + user.uid, '1'); logActivity('signin', 'Signed in on this device'); }
     if (data && user.email && data.email !== user.email) {
       backend.save(user.uid, { email: user.email }).catch(e => console.error(e));
     }
@@ -1878,6 +2041,7 @@ const view = () => {
     countryName: c ? c.name : tr('Not set'),
     fullPhone: profile.phone ? phoneCode + ' ' + mask(profile.phone, 'phone') : tr('Not set'),
     address: (profile.advanceDetails || {}).address || tr('Not set'),
+    taxId: (profile.regionMode === 'GLOBAL' ? (profile.advanceDetails || {}).globalTaxID : ((profile.advanceDetails || {}).gstin || (profile.advanceDetails || {}).pan)) || tr('Not set'),
     regionName: tr(profile.regionMode === 'GLOBAL' ? 'Global' : 'India')
   };
 };
@@ -1904,6 +2068,7 @@ function fill() {
     [profile.phone, 'Add a phone number', 'fa-phone', 'dashboard/profile'],
     [global ? adv.globalTaxID : (adv.gstin || adv.pan), global ? 'Add your company tax ID' : 'Add your GSTIN or PAN', 'fa-file-invoice', 'dashboard/business'],
     [adv.address, 'Add your business address', 'fa-location-dot', 'dashboard/business'],
+    [(profile.contacts || []).length, 'Add a team contact', 'fa-address-book', 'dashboard/team'],
     [hasPin(), 'Set a screen lock PIN (optional)', 'fa-lock', 'dashboard/settings']
   ].filter(t => !t[0]);
   $('#todoBox').hidden = !todo.length;
@@ -1926,17 +2091,18 @@ function fill() {
   pf.phone.value = profile.phone || '';
   pickers.profile.set(profile.selectedCountry || 'IN');
   const bf = $('#businessForm').elements;
-  ['gstin', 'cin', 'pan', 'globalTaxID'].forEach(k => bf[k].value = adv[k] || '');
+  ['gstin', 'cin', 'pan', 'tan', 'iec', 'udyam', 'globalTaxID'].forEach(k => bf[k].value = adv[k] || '');
   fillAddress(adv);
   fillSettings();
   $('#indiaFields').hidden = global; $('#globalFields').hidden = !global;
   $('#region').value = global ? 'GLOBAL' : 'IN';
   document.body.classList.toggle('global', global);
+  renderExtras();
 }
 
 async function save(patch, message) {
   await backend.save(session.uid, patch);
-  Object.assign(profile, patch); fill();
+  Object.assign(profile, patch); logFor(patch); fill();
   if (message) toast(message, 'success');
 }
 
@@ -2117,11 +2283,14 @@ onSubmit('#profileForm', async f => {
 const FORMATS = {
   gstin: /^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/,
   cin: /^[LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}$/,
-  pan: /^[A-Z]{5}\d{4}[A-Z]$/
+  pan: /^[A-Z]{5}\d{4}[A-Z]$/,
+  tan: /^[A-Z]{4}\d{5}[A-Z]$/,
+  iec: /^[A-Z0-9]{10}$/,
+  udyam: /^UDYAM-[A-Z]{2}-\d{2}-\d{7}$/
 };
 onSubmit('#businessForm', async f => {
   const adv = {};
-  ['gstin', 'cin', 'pan', 'globalTaxID'].forEach(k => adv[k] = f[k].value.trim().toUpperCase());
+  ['gstin', 'cin', 'pan', 'tan', 'iec', 'udyam', 'globalTaxID'].forEach(k => adv[k] = f[k].value.trim().toUpperCase());
   const parts = {};
   ADDRESS_KEYS.forEach(k => parts[k] = f[k].value.trim());
   parts.countryCode = pickers.address.get();
@@ -2158,6 +2327,10 @@ onSubmit('#invoiceForm', async f => {
     t.textContent = tr(k); x.textContent = val; d.append(t, x); dl.append(d);
   });
   box.append(dl);
+  const cp = h('button', { type: 'button', class: 'btn btn-ghost', html: '<i class="fa-regular fa-copy"></i> ' + tr('Copy details') });
+  cp.onclick = () => copyText([...dl.children].map(d => d.children[0].textContent + ': ' + d.children[1].textContent).join('\n'), 'Details copied.');
+  box.append(h('div', { class: 'actions' }, cp));
+  const rk = 'sneh_inv_' + session.uid; lsSet(rk, [number].concat(lsGet(rk, []).filter(x => x !== number)).slice(0, 8)); renderRecent();
 });
 
 /* ---------- PIN (new PINs are saved as a hash) ---------- */
@@ -2443,7 +2616,7 @@ function exportData() {
   if (copy.createdAt && copy.createdAt.toDate) copy.createdAt = copy.createdAt.toDate().toISOString();
   const file = new Blob([JSON.stringify({ accountId: session.uid, email: session.email, profile: copy }, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(file); a.download = 'my-account-data.json'; a.click();
+  a.href = URL.createObjectURL(file); a.download = 'my-account-data.json'; a.click(); logActivity('data', 'Account data downloaded');
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
@@ -2469,7 +2642,7 @@ const actions = {
   clearPin: () => setPin(null),
   async link(btn) {
     await backend.link(btn.dataset.provider);
-    fillSettings(); toast('Sign-in method linked.', 'success');
+    fillSettings(); toast('Sign-in method linked.', 'success'); logActivity('link', 'Sign-in method linked'); renderExtras();
   },
   async ssoYes() {
     const r = ssoRequest(), alertBox = $('#ssoAlert');
@@ -2497,6 +2670,7 @@ const actions = {
       alertBox.hidden = false;
       return;
     }
+    logActivity('sso', 'Signed in to {site}', { site: r.name });
     store.set('sso', null);
     const u = new URL(r.redirect);
     u.searchParams.set('sneh_token', token);   // the #hash part of the address is kept
@@ -2636,9 +2810,297 @@ document.addEventListener('click', e => {
   }
 });
 
+/* =========================================================
+   8b. DASHBOARD EXTRAS: team contacts, extra addresses, security score, activity, notifications, business card
+   ========================================================= */
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  Object.keys(props || {}).forEach(k => {
+    if (k === 'class') el.className = props[k];
+    else if (k === 'text') el.textContent = props[k];
+    else if (k === 'html') el.innerHTML = props[k];
+    else if (k === 'data') Object.keys(props[k]).forEach(d => el.dataset[d] = props[k][d]);
+    else if (props[k] !== false && props[k] != null) el.setAttribute(k, props[k]);
+  });
+  kids.flat().forEach(c => { if (c != null && c !== false) el.append(c.nodeType ? c : document.createTextNode(c)); });
+  return el;
+}
+const lsGet = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+async function copyText(text, msg) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) {
+    const t = h('textarea', { style: 'position:fixed;opacity:0' }); t.value = text; document.body.append(t); t.select();
+    try { document.execCommand('copy'); } catch (err) {} t.remove();
+  }
+  toast(msg || 'Copied.', 'success');
+}
+function download(name, text, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + text], { type: type || 'text/csv;charset=utf-8' })); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const csvCell = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+const fmtTime = t => new Date(t).toLocaleString(lang === 'hi' ? 'hi-IN' : 'en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+
+/* ----- activity log (kept in this browser only) ----- */
+const actKey = () => 'sneh_act_' + (session ? session.uid : '');
+const getActivity = () => session ? lsGet(actKey(), []) : [];
+const ACT_ICON = { signin: 'fa-right-to-bracket', profile: 'fa-user-pen', business: 'fa-file-invoice', security: 'fa-shield-halved', team: 'fa-address-book', data: 'fa-download', sso: 'fa-arrow-up-right-from-square', link: 'fa-link' };
+function logActivity(kind, text, vars) {
+  if (!session) return;
+  const list = getActivity(); list.unshift({ t: Date.now(), k: kind, x: text, v: vars || null });
+  lsSet(actKey(), list.slice(0, 60));
+  renderActivity();
+}
+function logFor(patch) {
+  if ('advanceDetails' in patch) logActivity('business', 'Business details updated');
+  else if (['fullName', 'companyName', 'phone', 'selectedCountry'].some(k => k in patch)) logActivity('profile', 'Profile updated');
+  else if ('pinHash' in patch) logActivity('security', patch.pinHash ? 'Screen lock PIN turned on' : 'Screen lock turned off');
+  else if ('regionMode' in patch) logActivity('profile', 'Region changed');
+}
+function feedItem(e) {
+  return h('li', {}, h('span', { class: 'dot' }, h('i', { class: 'fa-solid ' + (ACT_ICON[e.k] || 'fa-circle') })),
+    h('span', {}, h('b', { text: tr(e.x, e.v || undefined) }), h('small', { text: fmtTime(e.t) })));
+}
+function renderActivity() {
+  if (!session) return;
+  const list = getActivity(), none = () => h('li', {}, h('span', { class: 'none', text: tr('No activity yet.') }));
+  $('#actMini').replaceChildren(...(list.length ? list.slice(0, 4).map(feedItem) : [none()]));
+  $('#actFull').replaceChildren(...(list.length ? list.map(feedItem) : [none()]));
+  const seen = {};
+  const sites = list.filter(e => e.k === 'sso' && e.v && e.v.site).filter(e => !seen[e.v.site] && (seen[e.v.site] = 1));
+  const hidden = lsGet('sneh_sites_hide_' + session.uid, {});
+  const shown = sites.filter(e => !hidden[e.v.site] || hidden[e.v.site] < e.t);
+  $('#ssoSites').replaceChildren(...(shown.length ? shown.map(e => h('li', {}, h('span', {}, h('b', { text: e.v.site }), h('br'), h('small', { class: 'muted', text: tr('Last signed in {when}', { when: fmtTime(e.t) }) })),
+    h('button', { type: 'button', class: 'btn btn-ghost', data: { action: 'hideSite', site: e.v.site }, text: tr('Remove') }))) : [h('li', {}, h('span', { class: 'muted', text: tr('No sites yet.') }))]));
+}
+
+/* ----- security score ----- */
+function securityChecks() {
+  const p = prefs(), have = backend.providers ? backend.providers() : [];
+  return [
+    [!!session.emailVerified, 'Email is verified', 'Verify your email', { action: 'verify' }],
+    [hasPin(), 'Screen lock PIN is on', 'Turn on a screen lock PIN', { go: 'dashboard/settings' }],
+    [have.length > 1, 'A second sign-in method is linked', 'Link Google or Apple as a backup', { go: 'dashboard/settings' }],
+    [!!p.lockMinutes, 'Auto lock time is chosen', 'Choose when the screen locks', { go: 'dashboard/settings' }],
+    [!!profile.phone, 'A phone number is on file', 'Add a phone number', { go: 'dashboard/profile' }]
+  ];
+}
+function renderSecurity() {
+  const checks = securityChecks(), score = checks.filter(c => c[0]).length * 20;
+  $('#scoreText').textContent = score + ' / 100';
+  $('#statScore').className = 'box stat ' + (score >= 80 ? 'good' : 'warn');
+  $('#scoreNum').textContent = score;
+  const ring = $('#scoreRing'); ring.style.strokeDashoffset = 119.38 * (1 - score / 100);
+  ring.style.stroke = score >= 80 ? 'var(--ok)' : score >= 40 ? '#e8a100' : 'var(--danger)';
+  $('#scoreLabel').textContent = tr(score >= 80 ? 'Well protected' : score >= 40 ? 'Could be stronger' : 'Needs attention');
+  $('#scoreHint').textContent = tr(score === 100 ? 'Everything is in place.' : 'Finish the steps below to raise your score.');
+  $('#secChecks').replaceChildren(...checks.map(([ok, good, fix, to]) => {
+    const li = h('li', { class: ok ? 'ok' : 'no' }, h('i', { class: 'fa-solid ' + (ok ? 'fa-circle-check' : 'fa-triangle-exclamation') }), h('span', { text: tr(ok ? good : fix) }));
+    if (!ok) li.append(h('a', Object.assign({ href: to.go ? url(to.go) : '#' }, to.go ? { data: { go: to.go } } : { data: { action: to.action } }), tr(to.go ? 'Fix' : 'Send link')));
+    return li;
+  }));
+  const ua = navigator.userAgent;
+  const browser = /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'Browser';
+  const os = /Android/.test(ua) ? 'Android' : /iPhone|iPad/.test(ua) ? 'iOS' : /Windows/.test(ua) ? 'Windows' : /Mac OS/.test(ua) ? 'macOS' : /Linux/.test(ua) ? 'Linux' : '-';
+  const meta = backend.meta ? backend.meta() : {};
+  const rows = [['Browser', browser], ['System', os], ['Time zone', (Intl.DateTimeFormat().resolvedOptions().timeZone) || '-'], ['Language', lang === 'hi' ? 'हिन्दी' : 'English'],
+    ['Stay signed in', tr(keepSignedIn() ? 'On' : 'Off')], ['Screen lock', tr(hasPin() ? 'On' : 'Off')], ['Last sign-in', meta.lastSignInTime ? fmtTime(meta.lastSignInTime) : '-']];
+  $('#deviceInfo').replaceChildren(...rows.map(([k, v]) => h('div', {}, h('dt', { text: tr(k) }), h('dd', { text: v }))));
+  $('#lockNow2').hidden = !hasPin();
+}
+
+/* ----- notifications (worked out from the account, nothing is stored on the server) ----- */
+function notices() {
+  const adv = profile.advanceDetails || {}, global = profile.regionMode === 'GLOBAL', have = backend.providers ? backend.providers() : [];
+  return [
+    [!session.emailVerified, 'verify', 'fa-envelope-circle-check', 'Verify your email address', { action: 'verify' }],
+    [!hasPin(), 'pin', 'fa-lock', 'Turn on a screen lock PIN', { go: 'dashboard/settings' }],
+    [!(global ? adv.globalTaxID : (adv.gstin || adv.pan)), 'tax', 'fa-file-invoice', 'Add your company tax ID', { go: 'dashboard/business' }],
+    [!adv.address, 'addr', 'fa-location-dot', 'Add your business address', { go: 'dashboard/business' }],
+    [!(profile.contacts || []).length, 'team', 'fa-address-book', 'Add a team contact so we know who to reach', { go: 'dashboard/team' }],
+    [have.length < 2, 'method', 'fa-link', 'Link a second sign-in method as a backup', { go: 'dashboard/settings' }],
+    [!profile.phone, 'phone', 'fa-phone', 'Add a phone number', { go: 'dashboard/profile' }]
+  ].filter(n => n[0]).map(n => ({ id: n[1], icon: n[2], text: n[3], to: n[4] }));
+}
+function renderBell() {
+  const seen = lsGet('sneh_seen_' + session.uid, []), n = notices().filter(x => !seen.includes(x.id)).length;
+  const c = $('#bellCount'); c.hidden = !n; c.textContent = n;
+}
+
+/* ----- contacts and extra addresses ----- */
+const contacts = () => (profile.contacts || []).slice();
+const addresses = () => (profile.addresses || []).slice();
+function renderTeam() {
+  const cs = contacts(), as = addresses();
+  $('#contactCount').textContent = '(' + cs.length + '/10)'; $('#addressCount').textContent = '(' + as.length + '/10)';
+  const empty = (icon, text) => h('div', { class: 'empty' }, h('i', { class: 'fa-solid ' + icon }), tr(text));
+  $('#contactList').replaceChildren(...(cs.length ? cs.map(c => h('div', { class: 'item' + (c.primary ? ' primary' : '') },
+    h('h4', {}, c.name, c.primary ? h('span', { class: 'badge', text: tr('Primary') }) : null, h('span', { class: 'badge', text: tr(c.role || 'Other') })),
+    c.email ? h('p', {}, h('i', { class: 'fa-solid fa-envelope' }), h('a', { href: 'mailto:' + c.email, text: c.email })) : null,
+    c.phone ? h('p', {}, h('i', { class: 'fa-solid fa-phone' }), h('a', { href: 'tel:' + c.phone.replace(/[^\d+]/g, ''), text: c.phone })) : null,
+    h('div', { class: 'acts' },
+      h('button', { type: 'button', class: 'btn btn-ghost', data: { action: 'editContact', id: c.id }, text: tr('Edit') }),
+      c.primary ? null : h('button', { type: 'button', class: 'btn btn-ghost', data: { action: 'primaryContact', id: c.id }, text: tr('Make primary') }),
+      h('button', { type: 'button', class: 'btn btn-ghost', data: { action: 'delContact', id: c.id }, 'aria-label': tr('Delete'), html: '<i class="fa-solid fa-trash"></i>' })))) : [empty('fa-users', 'No team contacts yet. Add the people who place orders, handle accounts or receive deliveries.')]));
+  $('#addressList').replaceChildren(...(as.length ? as.map(a => h('div', { class: 'item' + (a.primary ? ' primary' : '') },
+    h('h4', {}, a.label, a.primary ? h('span', { class: 'badge', text: tr('Default') }) : null, h('span', { class: 'badge', text: tr(a.type || 'Other') })),
+    h('p', {}, h('i', { class: 'fa-solid fa-location-dot' }), composeAddress(Object.assign({ countryCode: 'IN' }, a))),
+    h('div', { class: 'acts' },
+      h('button', { type: 'button', class: 'btn btn-ghost', data: { action: 'editAddress', id: a.id }, text: tr('Edit') }),
+      h('button', { type: 'button', class: 'btn btn-ghost', data: { action: 'copyAddress', id: a.id }, text: tr('Copy') }),
+      h('a', { class: 'btn btn-ghost', target: '_blank', rel: 'noopener', href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(composeAddress(Object.assign({ countryCode: 'IN' }, a))), text: tr('Map') }),
+      a.primary ? null : h('button', { type: 'button', class: 'btn btn-ghost', data: { action: 'defaultAddress', id: a.id }, text: tr('Set default') }),
+      h('button', { type: 'button', class: 'btn btn-ghost', data: { action: 'delAddress', id: a.id }, 'aria-label': tr('Delete'), html: '<i class="fa-solid fa-trash"></i>' })))) : [empty('fa-warehouse', 'No extra addresses yet. Add a warehouse, branch or delivery point.')]));
+}
+function renderRecent() {
+  const list = lsGet('sneh_inv_' + session.uid, []);
+  $('#recentBox').hidden = !list.length;
+  $('#recentInv').replaceChildren(...list.map(n => h('button', { type: 'button', class: 'chipbtn', data: { action: 'recentInv', n }, text: n })));
+}
+function renderExtras() {
+  if (!session) return;
+  renderSecurity(); renderActivity(); renderTeam(); renderRecent(); renderBell();
+}
+
+/* ----- business card ----- */
+const rawValues = () => {
+  const adv = profile.advanceDetails || {}, global = profile.regionMode === 'GLOBAL';
+  const c = profile.selectedCountry ? country(profile.selectedCountry) : null, code = profile.phoneCode || (c ? c.dial : '');
+  return {
+    fullName: profile.fullName || session.displayName || '', company: profile.companyName || '', email: session.email || '',
+    fullPhone: profile.phone ? (code + ' ' + profile.phone).trim() : '', taxId: (global ? adv.globalTaxID : (adv.gstin || adv.pan)) || '',
+    address: adv.address || ''
+  };
+};
+function detailsText() {
+  const r = rawValues(), adv = profile.advanceDetails || {};
+  return [r.company, r.fullName, r.email, r.fullPhone, r.taxId && 'Tax ID: ' + r.taxId, adv.cin && 'CIN: ' + adv.cin, r.address].filter(Boolean).join('\n');
+}
+function renderCard() {
+  const r = rawValues(), adv = profile.advanceDetails || {}, rows = [['Contact', r.fullName], ['Email', r.email], ['Phone', r.fullPhone], ['GSTIN', adv.gstin], ['PAN', adv.pan], ['CIN', adv.cin], ['Udyam', adv.udyam], ['Tax ID', adv.globalTaxID], ['Address', r.address]].filter(x => x[1]);
+  const box = h('div', { class: 'cardsheet' }, h('img', { class: 'lg', src: LOGO_URL, alt: '' }), h('h2', { text: r.company || r.fullName }), h('p', { class: 'sub', text: tr('Business profile') + ' - Sneh Elastic ' + tr('Account') }),
+    h('dl', {}, ...rows.map(([k, v]) => h('div', {}, h('dt', { text: tr(k) }), h('dd', { text: v })))));
+  if (typeof qrcode === 'function') {
+    try {
+      const clean = s => String(s || '').replace(/[\r\n]+/g, ' ').replace(/([,;])/g, '\\$1');
+      const q = qrcode(0, 'M'); q.addData(['BEGIN:VCARD', 'VERSION:3.0', 'FN:' + clean(r.fullName), 'ORG:' + clean(r.company), 'EMAIL:' + clean(r.email), 'TEL:' + clean(r.fullPhone), 'END:VCARD'].join('\n')); q.make();
+      box.append(h('div', { class: 'qrimg', html: q.createImgTag(4, 0) }), h('p', { class: 'sub', text: tr('Scan to save contact') }));
+    } catch (e) { /* too long for a QR code: the card still works */ }
+  }
+  $('#cardSheet').replaceChildren(box);
+}
+
+/* ----- forms ----- */
+function openContact(c) {
+  const f = $('#contactForm'); f.reset(); f.dataset.id = c ? c.id : '';
+  $('#contactTitle').textContent = tr(c ? 'Edit contact' : 'Add contact');
+  if (c) { f.name.value = c.name; f.role.value = c.role || 'Other'; f.phone.value = c.phone || ''; f.email.value = c.email || ''; f.primary.checked = !!c.primary; }
+  else f.primary.checked = !contacts().length;
+  $('#contactModal').hidden = false; f.name.focus();
+}
+function openAddress(a) {
+  const f = $('#addressForm'); f.reset(); f.dataset.id = a ? a.id : '';
+  $('#addressTitle').textContent = tr(a ? 'Edit address' : 'Add address');
+  const cname = country(profile.selectedCountry || 'IN').name;
+  ['label', 'type', 'line1', 'line2', 'city', 'state', 'pincode', 'country'].forEach(k => f[k].value = a ? (a[k] || '') : (k === 'country' ? cname : k === 'type' ? 'Delivery' : ''));
+  f.primary.checked = a ? !!a.primary : !addresses().length;
+  $('#addressModal').hidden = false; f.label.focus();
+}
+onSubmit('#contactForm', async (f, form) => {
+  const c = { id: form.dataset.id || newId(), name: f.name.value.trim(), role: f.role.value, phone: f.phone.value.trim(), email: f.email.value.trim(), primary: f.primary.checked };
+  if (!c.name) { toast('Please enter a name.', 'error'); f.name.focus(); return; }
+  if (c.email && !EMAIL_RE.test(c.email)) { toast('Please enter a valid email address.', 'error'); f.email.focus(); return; }
+  if (c.phone && !/^[+\d][\d\s\-()]{5,19}$/.test(c.phone)) { toast('Please enter a valid phone number.', 'error'); f.phone.focus(); return; }
+  let list = contacts(); const i = list.findIndex(x => x.id === c.id);
+  if (i < 0 && list.length >= 10) { toast('You can add up to 10 contacts.', 'error'); return; }
+  if (c.primary) list = list.map(x => Object.assign(x, { primary: false }));
+  if (i >= 0) list[i] = c; else list.push(c);
+  if (!list.some(x => x.primary)) list[0].primary = true;
+  await save({ contacts: list }, i >= 0 ? 'Contact updated.' : 'Contact added.');
+  logActivity('team', i >= 0 ? 'Team contact updated' : 'Team contact added');
+  $('#contactModal').hidden = true;
+});
+onSubmit('#addressForm', async (f, form) => {
+  const a = { id: form.dataset.id || newId(), label: f.label.value.trim(), type: f.type.value, line1: f.line1.value.trim(), line2: f.line2.value.trim(), city: f.city.value.trim(), state: f.state.value.trim(), pincode: f.pincode.value.trim(), country: f.country.value.trim(), primary: f.primary.checked };
+  const missing = ['label', 'line1', 'city', 'state', 'pincode'].find(k => !a[k]);
+  if (missing) { toast('Please complete the name, address line 1, city, state and PIN code.', 'error'); f[missing].focus(); return; }
+  if (!/^[A-Za-z0-9 \-]{2,12}$/.test(a.pincode)) { toast('Please enter a valid PIN / postal code.', 'error'); f.pincode.focus(); return; }
+  let list = addresses(); const i = list.findIndex(x => x.id === a.id);
+  if (i < 0 && list.length >= 10) { toast('You can add up to 10 addresses.', 'error'); return; }
+  if (a.primary) list = list.map(x => Object.assign(x, { primary: false }));
+  if (i >= 0) list[i] = a; else list.push(a);
+  if (!list.some(x => x.primary)) list[0].primary = true;
+  await save({ addresses: list }, i >= 0 ? 'Address updated.' : 'Address added.');
+  logActivity('team', i >= 0 ? 'Address updated' : 'Address added');
+  $('#addressModal').hidden = true;
+});
+const addressLine = a => composeAddress(Object.assign({ countryCode: 'IN' }, a));
+
+Object.assign(actions, {
+  addContact: () => openContact(null),
+  editContact: b => openContact(contacts().find(c => c.id === b.dataset.id)),
+  async delContact(b) {
+    if (!confirm(tr('Delete this contact?'))) return;
+    let list = contacts().filter(c => c.id !== b.dataset.id);
+    if (list.length && !list.some(c => c.primary)) list[0].primary = true;
+    await save({ contacts: list }, 'Contact deleted.'); logActivity('team', 'Team contact deleted');
+  },
+  async primaryContact(b) { await save({ contacts: contacts().map(c => Object.assign(c, { primary: c.id === b.dataset.id })) }, 'Primary contact changed.'); },
+  addAddress: () => openAddress(null),
+  editAddress: b => openAddress(addresses().find(a => a.id === b.dataset.id)),
+  async delAddress(b) {
+    if (!confirm(tr('Delete this address?'))) return;
+    let list = addresses().filter(a => a.id !== b.dataset.id);
+    if (list.length && !list.some(a => a.primary)) list[0].primary = true;
+    await save({ addresses: list }, 'Address deleted.'); logActivity('team', 'Address deleted');
+  },
+  async defaultAddress(b) { await save({ addresses: addresses().map(a => Object.assign(a, { primary: a.id === b.dataset.id })) }, 'Default address changed.'); },
+  copyAddress: b => copyText(addressLine(addresses().find(a => a.id === b.dataset.id) || {}), 'Address copied.'),
+  exportContacts() {
+    const rows = [['Name', 'Role', 'Email', 'Phone', 'Primary']].concat(contacts().map(c => [c.name, c.role, c.email, c.phone, c.primary ? 'Yes' : '']));
+    if (rows.length < 2) { toast('There are no contacts to export.', 'error'); return; }
+    download('team-contacts.csv', rows.map(r => r.map(csvCell).join(',')).join('\r\n')); logActivity('data', 'Team contacts exported');
+  },
+  exportActivity() {
+    const rows = [['Time', 'Activity']].concat(getActivity().map(e => [new Date(e.t).toISOString(), tr(e.x, e.v || undefined)]));
+    if (rows.length < 2) { toast('No activity yet.', 'error'); return; }
+    download('account-activity.csv', rows.map(r => r.map(csvCell).join(',')).join('\r\n'));
+  },
+  clearActivity() { if (!confirm(tr('Clear the activity list on this device?'))) return; lsSet(actKey(), []); renderActivity(); toast('Activity cleared.', 'success'); },
+  hideSite(b) { const k = 'sneh_sites_hide_' + session.uid, m = lsGet(k, {}); m[b.dataset.site] = Date.now(); lsSet(k, m); renderActivity(); },
+  recentInv(b) { const f = $('#invoiceForm'); f.number.value = b.dataset.n; f.requestSubmit(); },
+  clearRecent() { lsSet('sneh_inv_' + session.uid, []); renderRecent(); },
+  async copyVal(b) { const v = rawValues()[b.dataset.key]; if (!v) { toast('Nothing to copy yet.', 'error'); return; } await copyText(v); },
+  async copyAll() { const t = detailsText(); if (!t) { toast('Nothing to copy yet.', 'error'); return; } await copyText(t, 'Details copied.'); },
+  card() { renderCard(); $('#cardModal').hidden = false; },
+  printCard() { window.print(); },
+  notices() {
+    const list = notices();
+    $('#notifList').replaceChildren(...(list.length ? list.map(n => h('li', {}, h('span', { class: 'dot' }, h('i', { class: 'fa-solid ' + n.icon })),
+      h('span', {}, h('b', { text: tr(n.text) }), h('a', Object.assign({ class: 'link', href: n.to.go ? url(n.to.go) : '#' }, n.to.go ? { data: { go: n.to.go } } : { data: { action: n.to.action } }), tr(n.to.go ? 'Open' : 'Send link'))))) : [h('li', {}, h('span', { class: 'none', text: tr('You are all caught up.') }))]));
+    lsSet('sneh_seen_' + session.uid, list.map(n => n.id)); renderBell();
+    $('#notifModal').hidden = false;
+  },
+  more() {
+    $('#moreList').replaceChildren(...$$('#nav a[data-more]').map(a => h('li', {}, h('a', { href: a.href, data: { go: a.dataset.go } }, h('i', { class: $('i', a).className }), $('.wide', a).textContent))));
+    $('#moreModal').hidden = false;
+  },
+  resetDisplay() {
+    ['textSize', 'compact', 'maskData'].forEach(k => dev.set(k, null));
+    $('#textSize').value = '100'; $('#compact').checked = false; $('#maskData').checked = false;
+    applyDisplay(); fill(); toast('Display settings were reset.', 'success');
+  }
+});
+$$('[data-jump]').forEach(b => b.addEventListener('click', () => { const t = document.getElementById(b.dataset.jump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+$('#moreModal').addEventListener('click', e => { if (e.target.closest('a')) setTimeout(() => $('#moreModal').hidden = true, 0); });
+$('#notifModal').addEventListener('click', e => { if (e.target.closest('a')) setTimeout(() => $('#notifModal').hidden = true, 0); });
+
 function commands(q) {
   const items = Object.keys(TITLES).filter(r => r.startsWith('dashboard')).map(r => [TITLES[r], () => go(r)])
-    .concat([['Show QR code', actions.qr], ['Download contact card', actions.vcard], ['Logout', () => busy(null, logout)]]);
+    .concat([['Show QR code', actions.qr], ['Download contact card', actions.vcard], ['Add a team contact', () => { go('dashboard/team'); actions.addContact(); }], ['Add an address', () => { go('dashboard/team'); actions.addAddress(); }], ['Business card', actions.card], ['Notifications', actions.notices], ['Download my data', actions.exportData], ['Logout', () => busy(null, logout)]]);
   $('#cmdList').replaceChildren(...items.filter(i => tr(i[0]).toLowerCase().includes(q.toLowerCase())).map(([label, fn]) => {
     const li = document.createElement('li'), b = document.createElement('button');
     b.type = 'button'; b.textContent = tr(label); b.onclick = () => { $('#cmdModal').hidden = true; fn(); };
@@ -2651,6 +3113,7 @@ document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && session && !locked) { e.preventDefault(); actions.cmd(); }
   if (e.key === 'Escape') {
     $('#qrModal').hidden = $('#cmdModal').hidden = $('#acctModal').hidden = true;
+    ['#contactModal', '#addressModal', '#cardModal', '#notifModal', '#moreModal'].forEach(i => $(i).hidden = true);
     actions.closeSheet();
     if (!$('#ask').hidden) $('#askCancel').click();
   }
