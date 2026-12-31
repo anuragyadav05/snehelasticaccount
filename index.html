@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#2d3192">
-<meta name="portal-build" content="2026-12-29 dash-1">
+<meta name="portal-build" content="2027-01-01 sso-3">
 <meta name="color-scheme" content="only light">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <title>Sneh Elastic Account | Sign In or Create Your Business Account</title>
@@ -518,22 +518,61 @@ a.app:hover{transform:translateY(-4px);border-color:var(--brand);box-shadow:0 18
 .calm .m-app{opacity:.55!important;filter:none!important;animation:none!important}
 .calm .m-light{animation:none!important}
 .calm .m-logo-wrap::before,.calm .m-logo-wrap::after{display:none}
-#ssoView{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:1.25rem;background:radial-gradient(circle at 20% 0%,rgba(124,92,240,.18),transparent 55%),radial-gradient(circle at 90% 100%,rgba(45,49,146,.14),transparent 50%),#fff}
-.sso-card{width:100%;max-width:420px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:26px;padding:2rem 1.5rem;box-shadow:0 30px 60px -34px rgba(45,49,146,.5);animation:in .45s ease}
-.sso-logo{width:76px;height:76px;border-radius:50%;box-shadow:0 12px 28px -14px rgba(45,49,146,.6),0 0 0 1px rgba(45,49,146,.08)}
-.sso-card h1{font-size:1.35rem;margin:1rem 0 .4rem}
+#ssoView{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:#fff}
+.sso-side{position:relative;overflow:hidden;color:#fff;padding:3rem clamp(2rem,5vw,4.5rem);display:flex;flex-direction:column;justify-content:space-between;gap:2rem;background:radial-gradient(circle at 15% 10%,rgba(167,139,250,.45),transparent 50%),radial-gradient(circle at 90% 95%,rgba(99,102,241,.5),transparent 55%),linear-gradient(160deg,#2d3192,#15183f)}
+.sso-side::before,.sso-side::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.1);pointer-events:none}
+.sso-side::before{width:520px;height:520px;right:-220px;top:-160px}
+.sso-side::after{width:380px;height:380px;left:-160px;bottom:-140px}
+.sso-brand{display:flex;align-items:center;gap:.8rem;position:relative;z-index:1}
+.sso-brand img{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
+.sso-brand b{font:700 1.05rem Montserrat,sans-serif;display:block;line-height:1.2}
+.sso-brand small{opacity:.7;font-size:.75rem}
+.sso-pitch{position:relative;z-index:1;max-width:30rem}
+.sso-pitch h2{font:800 clamp(1.7rem,3vw,2.5rem)/1.15 Montserrat,sans-serif;letter-spacing:-.02em;margin-bottom:1rem}
+.sso-pitch p{opacity:.82;line-height:1.65;margin-bottom:1.4rem}
+.sso-pitch ul{list-style:none;display:grid;gap:.8rem}
+.sso-pitch li{display:flex;align-items:center;gap:.8rem;font-weight:600;font-size:.92rem}
+.sso-pitch li i{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:.9rem;flex:none}
+.sso-legal{position:relative;z-index:1;font-size:.76rem;opacity:.65}
+.sso-main{display:grid;place-items:center;padding:2rem 1.5rem;background:radial-gradient(circle at 100% 0%,rgba(124,92,240,.08),transparent 45%),#fff}
+.sso-card{width:100%;max-width:440px;text-align:center;animation:in .45s ease}
+.sso-link{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-bottom:1.4rem}
+.sso-logo{width:68px;height:68px;border-radius:50%;box-shadow:0 12px 28px -14px rgba(45,49,146,.6),0 0 0 1px rgba(45,49,146,.1)}
+.sso-site-ic{width:68px;height:68px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,#a78bfa,#6d5ae6);color:#fff;font:800 1.5rem Montserrat,sans-serif;box-shadow:0 12px 28px -14px rgba(109,90,230,.8)}
+.sso-dots{display:flex;align-items:center;gap:.35rem;color:var(--brand)}
+.sso-dots i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.3;animation:ssoDot 1.4s infinite}
+.sso-dots i:nth-child(2){animation-delay:.2s}.sso-dots i:nth-child(3){animation-delay:.4s}
+.sso-dots .fa-lock{font-size:.8rem;width:auto;height:auto;background:none;opacity:1;animation:none;margin:0 .2rem}
+@keyframes ssoDot{0%,100%{opacity:.25}50%{opacity:1}}
+.sso-card h1{font-size:1.6rem;margin:0 0 .5rem;letter-spacing:-.01em}
 .sso-card .muted{line-height:1.6}
-.sso-acct{display:flex;align-items:center;gap:.8rem;text-align:left;margin:1.2rem 0;padding:.8rem;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
+.sso-share{text-align:left;margin:1.3rem 0 0;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:16px}
+.sso-share small{display:block;font:700 .68rem Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
+.sso-share div{display:flex;align-items:center;gap:.6rem;font-size:.86rem;font-weight:600;padding:.25rem 0}
+.sso-share i{color:var(--ok);width:18px;text-align:center}
+.sso-share .no i{color:var(--muted)}.sso-share .no{color:var(--muted);font-weight:500}
+.sso-acct{display:flex;align-items:center;gap:.8rem;text-align:left;margin:1rem 0 1.2rem;padding:.8rem;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
 .sso-acct b,.sso-acct span span{display:block;overflow-wrap:anywhere}
 .sso-acct span span{color:var(--muted);font-size:.8rem}
 .sso-card .stack{margin-bottom:.6rem}
-html.sso-popup #ssoView{padding:0;background:#fff;place-items:center}
-html.sso-popup .sso-card{border:0;box-shadow:none;max-width:none;border-radius:0;padding:1.4rem 1.5rem;animation:none}
-html.sso-popup .sso-logo{width:60px;height:60px}
-html.sso-popup .sso-card h1{font-size:1.2rem;margin:.7rem 0 .3rem}
-html.sso-popup .sso-acct{margin:.9rem 0}
+.sso-secure{display:flex;align-items:center;justify-content:center;gap:.4rem;margin-top:1.2rem;font-size:.74rem;color:var(--muted)}
+.sso-secure i{color:var(--ok)}
+.sso-site{display:inline-block;margin-top:.2rem;padding:.2rem .8rem;border-radius:99px;background:rgba(45,49,146,.08);color:var(--brand);font-weight:700;font-size:.84rem}
+@media(max-width:900px){
+  #ssoView{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .sso-side{padding:1.1rem 1.25rem 1.4rem;gap:0}
+  .sso-pitch,.sso-legal{display:none}
+  .sso-main{align-items:start;padding:1.6rem 1.25rem 2rem;border-radius:26px 26px 0 0;margin-top:-1rem;position:relative;z-index:2}
+}
+html.sso-popup #ssoView{grid-template-columns:1fr;grid-template-rows:1fr}
+html.sso-popup .sso-side{display:none}
+html.sso-popup .sso-main{padding:1rem 1.4rem;align-items:center;margin:0;border-radius:0}
+html.sso-popup .sso-logo,html.sso-popup .sso-site-ic{width:52px;height:52px;font-size:1.2rem}
+html.sso-popup .sso-link{margin-bottom:.8rem}
+html.sso-popup .sso-card h1{font-size:1.2rem}
+html.sso-popup .sso-share{margin-top:.8rem;padding:.7rem .9rem}
+html.sso-popup .sso-secure{display:none}
 html.sso-popup #demoBar{display:none}
-.sso-site{display:inline-block;margin-top:.2rem;padding:.15rem .7rem;border-radius:99px;background:rgba(45,49,146,.08);color:var(--brand);font-weight:700;font-size:.82rem}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.blob{display:none}}
 @media print{nav,.side,.topbar,#toasts,#demoBar{display:none!important}#appView{display:block}}
 </style>
@@ -656,12 +695,26 @@ html.sso-popup #demoBar{display:none}
 <!-- ================= TERMS + PRIVACY ================= -->
 <!-- ================= SIGN IN TO ANOTHER SNEH ELASTIC SITE ================= -->
 <div id="ssoView" hidden>
-  <div class="sso-card">
-    <img class="sso-logo" data-logo alt="Sneh Elastic logo" width="76" height="76">
+  <aside class="sso-side">
+    <div class="sso-brand"><img data-logo alt="" width="46" height="46"><span><b>Sneh Elastic</b><small>Account portal</small></span></div>
+    <div class="sso-pitch">
+      <h2>One account for everything Sneh Elastic.</h2>
+      <p>Use the same secure account on our website, blog and tools. No need to remember another password.</p>
+      <ul>
+        <li><i class="fa-solid fa-shield-halved"></i>Your password is never shared with other sites</li>
+        <li><i class="fa-solid fa-user-check"></i>You choose every time before you sign in</li>
+        <li><i class="fa-solid fa-bolt"></i>Fast access across all Sneh Elastic sites</li>
+      </ul>
+    </div>
+    <div class="sso-legal">&copy; Sneh Elastic Threads Pvt. Ltd.</div>
+  </aside>
+  <main class="sso-main"><div class="sso-card">
+    <div class="sso-link" id="ssoLink"><img class="sso-logo" data-logo alt="Sneh Elastic logo" width="68" height="68"><span class="sso-dots"><i></i><i></i><i class="fa-solid fa-lock"></i><i></i><i></i></span><span class="sso-site-ic" id="ssoSiteIc">S</span></div>
     <h1 id="ssoTitle">Sign in to another site?</h1>
     <span class="sso-site" id="ssoHost"></span>
     <p class="muted" id="ssoText" style="margin-top:.8rem"></p>
     <div class="alert error" id="ssoAlert" hidden role="alert" style="margin:1rem 0 0"></div>
+    <div class="sso-share" id="ssoShare"><small>This site will receive</small><div><i class="fa-solid fa-circle-check"></i>Your name</div><div><i class="fa-solid fa-circle-check"></i>Your email address</div><div class="no"><i class="fa-solid fa-ban"></i>Not shared: your password and business details</div></div>
     <div class="sso-acct" id="ssoAcct"><span class="avatar initials-sso">--</span><span><b id="ssoName"></b><span id="ssoEmail"></span></span></div>
     <div class="stack" id="ssoButtons">
       <button class="btn btn-primary block" data-action="ssoYes">Yes, continue</button>
@@ -669,7 +722,8 @@ html.sso-popup #demoBar{display:none}
     </div>
     <button class="link" data-action="ssoSwitch" id="ssoSwitch">Use a different account</button>
     <p class="muted" id="ssoFine" style="font-size:.76rem;margin-top:.8rem"></p>
-  </div>
+    <p class="sso-secure"><i class="fa-solid fa-lock"></i>Secured by Sneh Elastic Account</p>
+  </div></main>
 </div>
 
 <div id="legalView" hidden>
@@ -1034,7 +1088,7 @@ html.sso-popup #demoBar{display:none}
           <select class="input" id="language" aria-label="Language" style="margin-top:.6rem"><option value="en">English</option><option value="hi" lang="hi">हिंदी (Hindi)</option></select>
         </div>
         <div class="box" id="sec-about"><h3><i class="fa-solid fa-circle-info"></i>About and shortcuts</h3>
-          <dl><div><dt>Portal</dt><dd>Sneh Elastic Account Portal</dd></div><div><dt>Terms version</dt><dd>2026-12-08</dd></div><div><dt>Build</dt><dd>2026-12-29 dash-1</dd></div>
+          <dl><div><dt>Portal</dt><dd>Sneh Elastic Account Portal</dd></div><div><dt>Terms version</dt><dd>2026-12-08</dd></div><div><dt>Build</dt><dd>2027-01-01 sso-3</dd></div>
           <div class="full"><dd><a class="link" data-go="terms" href="#/terms">Terms &amp; Conditions</a> &middot; <a class="link" data-go="privacy" href="#/privacy">Privacy Policy</a></dd></div></dl>
           <ul class="rows"><li><span>Open quick actions</span><kbd>Ctrl / &#8984; K</kbd></li><li><span>Close a window</span><kbd>Esc</kbd></li></ul>
         </div>
@@ -1522,6 +1576,7 @@ const HI = {
  "We could not sign you in to {host} right now. Please try again in a moment.": "हम अभी आपको {host} पर साइन इन नहीं कर पाए। कृपया थोड़ी देर में फिर कोशिश करें।"
 };
 Object.assign(HI, {"Addresses & Team": "पते और टीम", "Security & Activity": "सुरक्षा और गतिविधि", "More": "और", "Security score": "सुरक्षा स्कोर", "View details": "विवरण देखें", "Recent activity": "हाल की गतिविधि", "View all activity": "सारी गतिविधि देखें", "Business card": "बिज़नेस कार्ड", "Download my data": "मेरा डेटा डाउनलोड करें", "Copy all": "सब कॉपी करें", "Primary contact": "मुख्य संपर्क", "Business": "बिज़नेस", "Tax ID": "टैक्स आईडी", "Recent searches": "हाल की खोजें", "Clear": "साफ़ करें", "The people and places we should know about: several contacts and delivery addresses.": "वे लोग और जगहें जिनके बारे में हमें पता होना चाहिए: कई संपर्क और डिलीवरी पते।", "Team contacts": "टीम संपर्क", "Add contact": "संपर्क जोड़ें", "Edit contact": "संपर्क बदलें", "Export CSV": "CSV एक्सपोर्ट", "Delivery & other addresses": "डिलीवरी और अन्य पते", "Add address": "पता जोड़ें", "Edit address": "पता बदलें", "Your main address is in Business Details. Add warehouses, branches or delivery points here.": "आपका मुख्य पता बिज़नेस डिटेल्स में है। यहाँ गोदाम, शाखाएँ या डिलीवरी पॉइंट जोड़ें।", "How well your account is protected, and what happened on it.": "आपका अकाउंट कितना सुरक्षित है, और उस पर क्या हुआ।", "This device": "यह डिवाइस", "Lock now": "अभी लॉक करें", "Security settings": "सुरक्षा सेटिंग", "Sites you signed in to": "जिन साइटों पर आपने साइन इन किया", "Activity on this device": "इस डिवाइस की गतिविधि", "Kept only in this browser. Other devices have their own list.": "सिर्फ़ इस ब्राउज़र में रखी जाती है। दूसरे डिवाइस की अपनी सूची होती है।", "Well protected": "अच्छी तरह सुरक्षित", "Could be stronger": "और मज़बूत हो सकता है", "Needs attention": "ध्यान चाहिए", "Everything is in place.": "सब कुछ ठीक है।", "Finish the steps below to raise your score.": "स्कोर बढ़ाने के लिए नीचे के कदम पूरे करें।", "Email is verified": "ईमेल वेरिफ़ाई है", "Verify your email": "अपना ईमेल वेरिफ़ाई करें", "Screen lock PIN is on": "स्क्रीन लॉक PIN चालू है", "Turn on a screen lock PIN": "स्क्रीन लॉक PIN चालू करें", "A second sign-in method is linked": "दूसरा साइन-इन तरीका जुड़ा है", "Link Google or Apple as a backup": "बैकअप के लिए Google या Apple जोड़ें", "Auto lock time is chosen": "ऑटो लॉक समय चुना है", "Choose when the screen locks": "स्क्रीन कब लॉक हो यह चुनें", "A phone number is on file": "फ़ोन नंबर दर्ज है", "Add a phone number": "फ़ोन नंबर जोड़ें", "Fix": "ठीक करें", "Send link": "लिंक भेजें", "Open": "खोलें", "Primary": "मुख्य", "Default": "डिफ़ॉल्ट", "Make primary": "मुख्य बनाएँ", "Set default": "डिफ़ॉल्ट बनाएँ", "Edit": "बदलें", "Copy": "कॉपी", "Map": "मैप", "Delete": "हटाएँ", "Remove": "हटाएँ", "No activity yet.": "अभी कोई गतिविधि नहीं।", "No sites yet.": "अभी कोई साइट नहीं।", "Last signed in {when}": "आखिरी साइन इन {when}", "Browser": "ब्राउज़र", "System": "सिस्टम", "Time zone": "टाइम ज़ोन", "Language": "भाषा", "Stay signed in": "साइन इन रहें", "Screen lock": "स्क्रीन लॉक", "Last sign-in": "आखिरी साइन-इन", "Signed in on this device": "इस डिवाइस पर साइन इन किया", "Profile updated": "प्रोफ़ाइल अपडेट हुई", "Business details updated": "बिज़नेस डिटेल्स अपडेट हुईं", "Screen lock PIN turned on": "स्क्रीन लॉक PIN चालू हुआ", "Screen lock turned off": "स्क्रीन लॉक बंद हुआ", "Region changed": "क्षेत्र बदला", "Signed in to {site}": "{site} पर साइन इन किया", "Sign-in method linked": "साइन-इन तरीका जोड़ा गया", "Account data downloaded": "अकाउंट डेटा डाउनलोड हुआ", "Team contact added": "टीम संपर्क जोड़ा गया", "Team contact updated": "टीम संपर्क अपडेट हुआ", "Team contact deleted": "टीम संपर्क हटाया गया", "Address added": "पता जोड़ा गया", "Address updated": "पता अपडेट हुआ", "Address deleted": "पता हटाया गया", "Team contacts exported": "टीम संपर्क एक्सपोर्ट हुए", "Notifications": "सूचनाएँ", "You are all caught up.": "सब कुछ देख लिया गया है।", "Verify your email address": "अपना ईमेल पता वेरिफ़ाई करें", "Add your company tax ID": "कंपनी की टैक्स आईडी जोड़ें", "Add your business address": "बिज़नेस का पता जोड़ें", "Add a team contact so we know who to reach": "टीम संपर्क जोड़ें ताकि हमें पता हो किससे बात करनी है", "Link a second sign-in method as a backup": "बैकअप के लिए दूसरा साइन-इन तरीका जोड़ें", "Delete this contact?": "यह संपर्क हटाएँ?", "Delete this address?": "यह पता हटाएँ?", "Clear the activity list on this device?": "इस डिवाइस की गतिविधि सूची साफ़ करें?", "Contact added.": "संपर्क जोड़ा गया।", "Contact updated.": "संपर्क अपडेट हुआ।", "Contact deleted.": "संपर्क हटाया गया।", "Primary contact changed.": "मुख्य संपर्क बदला।", "Address added.": "पता जोड़ा गया।", "Address updated.": "पता अपडेट हुआ।", "Address deleted.": "पता हटाया गया।", "Default address changed.": "डिफ़ॉल्ट पता बदला।", "Address copied.": "पता कॉपी हुआ।", "Details copied.": "विवरण कॉपी हुआ।", "Copied.": "कॉपी हो गया।", "Activity cleared.": "गतिविधि साफ़ हुई।", "Display settings were reset.": "डिस्प्ले सेटिंग रीसेट हुईं।", "Nothing to copy yet.": "अभी कॉपी करने को कुछ नहीं।", "There are no contacts to export.": "एक्सपोर्ट के लिए कोई संपर्क नहीं।", "Please enter a name.": "कृपया नाम लिखें।", "Please enter a valid email address.": "कृपया सही ईमेल पता लिखें।", "Please enter a valid phone number.": "कृपया सही फ़ोन नंबर लिखें।", "You can add up to 10 contacts.": "आप अधिकतम 10 संपर्क जोड़ सकते हैं।", "You can add up to 10 addresses.": "आप अधिकतम 10 पते जोड़ सकते हैं।", "Please complete the name, address line 1, city, state and PIN code.": "कृपया नाम, पता लाइन 1, शहर, राज्य और पिन कोड भरें।", "No team contacts yet. Add the people who place orders, handle accounts or receive deliveries.": "अभी कोई टीम संपर्क नहीं। ऑर्डर देने, हिसाब देखने या डिलीवरी लेने वाले लोगों को जोड़ें।", "No extra addresses yet. Add a warehouse, branch or delivery point.": "अभी कोई अतिरिक्त पता नहीं। गोदाम, शाखा या डिलीवरी पॉइंट जोड़ें।", "Full name *": "पूरा नाम *", "Role": "भूमिका", "Phone (optional)": "फ़ोन (वैकल्पिक)", "Email (optional)": "ईमेल (वैकल्पिक)", "Save contact": "संपर्क सेव करें", "Save address": "पता सेव करें", "Cancel": "रद्द करें", "Print or save as PDF": "प्रिंट या PDF सेव करें", "Copy details": "विवरण कॉपी करें", "Close": "बंद करें", "Business profile": "बिज़नेस प्रोफ़ाइल", "Scan to save contact": "संपर्क सेव करने के लिए स्कैन करें", "Reset display settings": "डिस्प्ले सेटिंग रीसेट करें", "About and shortcuts": "जानकारी और शॉर्टकट", "Add a team contact": "टीम संपर्क जोड़ें", "Add an address": "पता जोड़ें", "Contact": "संपर्क", "Tan": "TAN"});
+Object.assign(HI, {"Sign in to another site?": "किसी दूसरी साइट पर साइन इन करें?", "One account for everything Sneh Elastic.": "Sneh Elastic की हर चीज़ के लिए एक अकाउंट।", "Use the same secure account on our website, blog and tools. No need to remember another password.": "हमारी वेबसाइट, ब्लॉग और टूल्स पर यही सुरक्षित अकाउंट इस्तेमाल करें। दूसरा पासवर्ड याद रखने की ज़रूरत नहीं।", "Your password is never shared with other sites": "आपका पासवर्ड दूसरी साइटों को कभी नहीं दिया जाता", "You choose every time before you sign in": "साइन इन से पहले हर बार आप ही तय करते हैं", "Fast access across all Sneh Elastic sites": "Sneh Elastic की सभी साइटों पर तेज़ एक्सेस", "This site will receive": "इस साइट को ये मिलेगा", "Your name": "आपका नाम", "Your email address": "आपका ईमेल पता", "Not shared: your password and business details": "साझा नहीं होगा: आपका पासवर्ड और बिज़नेस डिटेल्स", "Secured by Sneh Elastic Account": "Sneh Elastic Account द्वारा सुरक्षित"});
 let lang = 'en';
 try { if (localStorage.getItem('lang') === 'hi') lang = 'hi'; } catch (e) {}
 function tr(text, vars) {
@@ -1965,13 +2020,14 @@ function renderSso() {
   const text = $('#ssoText');
   if (!r.ok) {
     $('#ssoTitle').textContent = tr('This sign-in request cannot be used');
-    $('#ssoHost').hidden = true; $('#ssoAcct').hidden = true; $('#ssoSwitch').hidden = true; $('#ssoFine').textContent = '';
+    $('#ssoHost').hidden = true; $('#ssoShare').hidden = true; $('#ssoLink').hidden = true; $('#ssoAcct').hidden = true; $('#ssoSwitch').hidden = true; $('#ssoFine').textContent = '';
     text.textContent = tr('The website that sent you here is not a Sneh Elastic website, so we have not signed you in to it.');
     $('#ssoButtons').innerHTML = '<button class="btn btn-primary block" data-action="ssoNo">' + (SSO_POPUP ? tr('Close') : tr('Go to my account')) + '</button>';
     return;
   }
   $('#ssoTitle').textContent = tr('Confirm sign in');
-  $('#ssoHost').hidden = false; $('#ssoHost').textContent = r.name;
+  $('#ssoHost').hidden = false; $('#ssoHost').textContent = r.name; $('#ssoShare').hidden = false; $('#ssoLink').hidden = false;
+  $('#ssoSiteIc').textContent = r.name.replace(/^Sneh Elastic\s*/, '').charAt(0).toUpperCase() || 'S';
   text.textContent = tr('Do you want to log in to {host} with this same email?', { host: r.name });
   $('#ssoAlert').hidden = true;
   $('#ssoAcct').hidden = false; $('#ssoSwitch').hidden = false;
